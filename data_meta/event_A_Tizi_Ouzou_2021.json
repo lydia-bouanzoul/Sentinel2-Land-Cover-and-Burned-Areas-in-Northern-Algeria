@@ -1,0 +1,38 @@
+{
+  "event": "event_A_Tizi_Ouzou_2021",
+  "region": "Tizi Ouzou",
+  "bbox": [
+    4.1427,
+    36.4851,
+    4.2993,
+    36.6109
+  ],
+  "pre": [
+    "2021-07-15",
+    "2021-08-05"
+  ],
+  "post": [
+    "2021-08-20",
+    "2021-09-15"
+  ],
+  "fire_date": "2021-08-09",
+  "source": "https://emergency.copernicus.eu/mapping/list-of-components/EMSR533",
+  "verified": false,
+  "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B11",
+    "B12",
+    "B8A"
+  ],
+  "dnbr_threshold": 0.27,
+  "n_tiles": 484,
+  "burned_fraction": 0.6389593959839877
+}
