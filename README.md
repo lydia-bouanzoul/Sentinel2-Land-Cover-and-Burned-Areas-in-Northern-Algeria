@@ -1,1 +1,0 @@
-# Sentinel2-Land-Cover-and-Burned-Areas-in-Northern-Algeria
