@@ -1,1 +1,44 @@
+# ---- Data (lives on the team Google Drive, never in git) ----
+*.npz
+*.npy
+*.tif
+*.tiff
+*.zip
+*.h5
+*.hdf5
+data/raw/
+eurosat_raw/
+algeria_processed/
+algeria_unlabeled/
+eurosat_processed/
+features/
+preds/
 
+# ---- Model checkpoints (Tasks 3 and 5) ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+
+# ---- Python and Jupyter ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# ---- Secrets (Earth Engine keys, tokens) ----
+.env
+*.json.key
+credentials*.json
+.config/
+
+# ---- System files ----
+.DS_Store
+Thumbs.db
+desktop.ini
