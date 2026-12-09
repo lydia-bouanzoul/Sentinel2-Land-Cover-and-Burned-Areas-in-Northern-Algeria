@@ -1,5 +1,6 @@
 {
   "event": "event_A_Tizi_Ouzou_2021",
+  "version": 2,
   "region": "Tizi Ouzou",
   "bbox": [
     4.1427,
@@ -16,8 +17,9 @@
     "2021-09-15"
   ],
   "fire_date": "2021-08-09",
-  "source": "https://emergency.copernicus.eu/mapping/list-of-components/EMSR533",
-  "verified": false,
+  "source": "Copernicus EMS rapid mapping EMSR533 (fires since 9 Aug 2021, Tizi Ouzou and Bejaia): https://emergency.copernicus.eu/mapping/list-of-components/EMSR533",
+  "verified": true,
+  "product": "Sentinel-2 L2A (Planetary Computer)",
   "bands": [
     "B01",
     "B02",
@@ -33,6 +35,27 @@
     "B8A"
   ],
   "dnbr_threshold": 0.27,
+  "dnbr_offset": 0.0191,
+  "georef": {
+    "crs": "EPSG:32631",
+    "transform": [
+      10.0,
+      0.0,
+      602190.0,
+      0.0,
+      -10.0,
+      4052500.0
+    ],
+    "res_m": 10
+  },
+  "patch": 64,
   "n_tiles": 484,
-  "burned_fraction": 0.6389593959839877
+  "burned_fraction": 0.5628425030668905,
+  "burned_area_ha_box": 11296.2,
+  "threshold_sensitivity": {
+    "0.1": 0.7097,
+    "0.27": 0.5657,
+    "0.44": 0.4299,
+    "0.66": 0.2446
+  }
 }

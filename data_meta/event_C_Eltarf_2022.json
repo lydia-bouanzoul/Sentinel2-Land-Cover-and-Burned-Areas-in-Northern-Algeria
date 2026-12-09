@@ -1,6 +1,7 @@
 {
   "event": "event_C_Eltarf_2022",
-  "region": "El_tarf",
+  "version": 2,
+  "region": "El Tarf",
   "bbox": [
     8.2358,
     36.6862,
@@ -16,8 +17,9 @@
     "2022-09-15"
   ],
   "fire_date": "2022-08-15",
-  "source": "https://reliefweb.int/report/algeria/algeria-wildfires-update-aps-jrc-effis-jrc-gwis-media-echo-daily-flash-19-august-2022",
+  "source": "ECHO Daily Flash 19 Aug 2022 (JRC EFFIS, GWIS): https://reliefweb.int/report/algeria/algeria-wildfires-update-aps-jrc-effis-jrc-gwis-media-echo-daily-flash-19-august-2022",
   "verified": true,
+  "product": "Sentinel-2 L2A (Planetary Computer)",
   "bands": [
     "B01",
     "B02",
@@ -33,6 +35,38 @@
     "B8A"
   ],
   "dnbr_threshold": 0.27,
+  "dnbr_offset": 0.0169,
+  "georef": {
+    "crs": "EPSG:32632",
+    "transform": [
+      10.0,
+      0.0,
+      431720.0,
+      0.0,
+      -10.0,
+      4074290.0
+    ],
+    "res_m": 10
+  },
+  "patch": 64,
   "n_tiles": 462,
-  "burned_fraction": 0.15290178571428573
+  "burned_fraction": 0.1486262101274777,
+  "burned_area_ha_box": 2830.7,
+  "threshold_sensitivity": {
+    "0.1": 0.1823,
+    "0.27": 0.1442,
+    "0.44": 0.1186,
+    "0.66": 0.0771
+  },
+  "manual_correction": {
+    "drop_ids": [],
+    "erase_boxes": [],
+    "add_boxes": []
+  },
+  "auto_vs_manual": {
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "pixels_compared": 1981928
+  }
 }

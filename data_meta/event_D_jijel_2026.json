@@ -1,6 +1,7 @@
 {
   "event": "event_D_jijel_2026",
-  "region": "jijel",
+  "version": 2,
+  "region": "Jijel",
   "bbox": [
     5.5637,
     36.5421,
@@ -15,9 +16,10 @@
     "2026-09-05",
     "2026-09-30"
   ],
-  "fire_date": "2026-08-27",
-  "source": "https://life-ong.org/en-us/actualites/incendies-algerie",
-  "verified": false,
+  "fire_date": "2026-08-26",
+  "source": "Fires 26-29 Aug 2026 in Jijel (APS, 29 Aug 2026; AP/Africanews 28 Aug 2026: https://www.africanews.com/2026/08/28/algerias-north-east-scorched-by-deadly-wildfires-national-mourning-declared/)",
+  "verified": true,
+  "product": "Sentinel-2 L2A (Planetary Computer)",
   "bands": [
     "B01",
     "B02",
@@ -33,6 +35,38 @@
     "B8A"
   ],
   "dnbr_threshold": 0.27,
+  "dnbr_offset": 0.0164,
+  "georef": {
+    "crs": "EPSG:32631",
+    "transform": [
+      10.0,
+      0.0,
+      729110.0,
+      0.0,
+      -10.0,
+      4061490.0
+    ],
+    "res_m": 10
+  },
+  "patch": 64,
   "n_tiles": 484,
-  "burned_fraction": 0.19559901213842976
+  "burned_fraction": 0.17929624880577785,
+  "burned_area_ha_box": 3554.5,
+  "threshold_sensitivity": {
+    "0.1": 0.2437,
+    "0.27": 0.1722,
+    "0.44": 0.1323,
+    "0.66": 0.0795
+  },
+  "manual_correction": {
+    "drop_ids": [],
+    "erase_boxes": [],
+    "add_boxes": []
+  },
+  "auto_vs_manual": {
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "pixels_compared": 2069274
+  }
 }

@@ -1,11 +1,12 @@
 {
   "event": "event_B_Bejaia_2023",
-  "region": "Bejaia",
+  "version": 2,
+  "region": "Bejaia (Toudja / Beni Ksila)",
   "bbox": [
-    4.8388,
-    36.6613,
-    4.9958,
-    36.7871
+    4.7112,
+    36.7488,
+    4.8682,
+    36.8746
   ],
   "pre": [
     "2023-07-01",
@@ -16,8 +17,9 @@
     "2023-08-25"
   ],
   "fire_date": "2023-07-24",
-  "source": "https://reliefweb.int/report/algeria/algeria-fire-2023-dref-operation-no-mdrdz009",
-  "verified": false,
+  "source": "International Charter activation 831 (24 Jul 2023); DLR ZKI burnt-area mapping ACT160, fire ~30 km west of Bejaia, 25-31 Jul 2023: https://activations.zki.dlr.de/en/activations/items/ACT160/; IFRC DREF MDRDZ009",
+  "verified": true,
+  "product": "Sentinel-2 L2A (Planetary Computer)",
   "bands": [
     "B01",
     "B02",
@@ -33,6 +35,27 @@
     "B8A"
   ],
   "dnbr_threshold": 0.27,
+  "dnbr_offset": 0.0548,
+  "georef": {
+    "crs": "EPSG:32631",
+    "transform": [
+      10.0,
+      0.0,
+      652510.0,
+      0.0,
+      -10.0,
+      4082600.0
+    ],
+    "res_m": 10
+  },
+  "patch": 64,
   "n_tiles": 484,
-  "burned_fraction": 0.006920680526859504
+  "burned_fraction": 0.49792968552850186,
+  "burned_area_ha_box": 9757.8,
+  "threshold_sensitivity": {
+    "0.1": 0.5186,
+    "0.27": 0.4786,
+    "0.44": 0.4301,
+    "0.66": 0.3231
+  }
 }
