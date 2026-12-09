@@ -107,9 +107,10 @@ def shards(shard_dir, meta_dir, test_boxes_path):
     boxes, n = {}, 0
     for f in files:
         z = np.load(f)
-        n += len(z['X'])
-        check(z['X'].shape[1:] == (13, 64, 64), f'{f.name}: patches are (13, 64, 64)')
-        for b, lon, lat in zip(z['box_id'], z['lon'], z['lat']):
+        shape = z['X'].shape
+        n += shape[0]
+        check(shape[1:] == (13, 64, 64), f'{f.name}: patches are (13, 64, 64)')
+        for b, lon, lat in zip(z['box_id'], z['lon'], z['lat']):   # read once per shard
             boxes[int(b)] = (float(lon), float(lat))
     print(f'        {n} patches from {len(boxes)} boxes')
     ev = [json.loads(p.read_text())['bbox'] for p in meta_dir.glob('event_*.json')]
