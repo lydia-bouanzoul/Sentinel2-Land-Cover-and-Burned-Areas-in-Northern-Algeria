@@ -1,0 +1,46 @@
+[
+  {
+    "fold": 0,
+    "test": [
+      "event_A_Tizi_Ouzou_2021"
+    ],
+    "train": [
+      "event_B_Bejaia_2023",
+      "event_C_Eltarf_2022",
+      "event_D_jijel_2026"
+    ]
+  },
+  {
+    "fold": 1,
+    "test": [
+      "event_B_Bejaia_2023"
+    ],
+    "train": [
+      "event_A_Tizi_Ouzou_2021",
+      "event_C_Eltarf_2022",
+      "event_D_jijel_2026"
+    ]
+  },
+  {
+    "fold": 2,
+    "test": [
+      "event_C_Eltarf_2022"
+    ],
+    "train": [
+      "event_A_Tizi_Ouzou_2021",
+      "event_B_Bejaia_2023",
+      "event_D_jijel_2026"
+    ]
+  },
+  {
+    "fold": 3,
+    "test": [
+      "event_D_jijel_2026"
+    ],
+    "train": [
+      "event_A_Tizi_Ouzou_2021",
+      "event_B_Bejaia_2023",
+      "event_C_Eltarf_2022"
+    ]
+  }
+]

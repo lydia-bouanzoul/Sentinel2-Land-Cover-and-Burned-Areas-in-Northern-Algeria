@@ -1,0 +1,18 @@
+{
+  "kappa_independent": 0.448,
+  "labelled_by_both": 374,
+  "agreed": 173,
+  "adjudicated": 127,
+  "final": 338,
+  "worldcover_agreement_on_agreed": 0.561,
+  "per_class": {
+    "Other": 129,
+    "Forest": 80,
+    "Grass": 40,
+    "Water": 38,
+    "BuiltUp": 26,
+    "Crops": 25
+  },
+  "extra_water_labelled": 40,
+  "extra_water_agreed": 38
+}
