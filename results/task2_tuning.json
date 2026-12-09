@@ -1,0 +1,245 @@
+{
+  "rf_b0.01": {
+    "best": {
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "grid": [
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "macro_f1": 0.7866
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "macro_f1": 0.7847
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 1,
+        "macro_f1": 0.784
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 2,
+        "macro_f1": 0.785
+      }
+    ]
+  },
+  "rf_b0.1": {
+    "best": {
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "grid": [
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "macro_f1": 0.8917
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "macro_f1": 0.8865
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 1,
+        "macro_f1": 0.8887
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 2,
+        "macro_f1": 0.8826
+      }
+    ]
+  },
+  "rf_b1.0": {
+    "best": {
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    },
+    "grid": [
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "macro_f1": 0.9345
+      },
+      {
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "macro_f1": 0.9344
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 1,
+        "macro_f1": 0.932
+      },
+      {
+        "max_features": 0.3,
+        "min_samples_leaf": 2,
+        "macro_f1": 0.9336
+      }
+    ]
+  },
+  "svm_b0.01": {
+    "best": {
+      "C": 100,
+      "gamma": 0.003
+    },
+    "grid": [
+      {
+        "C": 1,
+        "gamma": 0.003,
+        "macro_f1": 0.6881
+      },
+      {
+        "C": 1,
+        "gamma": 0.01,
+        "macro_f1": 0.7879
+      },
+      {
+        "C": 1,
+        "gamma": 0.03,
+        "macro_f1": 0.7722
+      },
+      {
+        "C": 10,
+        "gamma": 0.003,
+        "macro_f1": 0.8203
+      },
+      {
+        "C": 10,
+        "gamma": 0.01,
+        "macro_f1": 0.8061
+      },
+      {
+        "C": 10,
+        "gamma": 0.03,
+        "macro_f1": 0.7984
+      },
+      {
+        "C": 100,
+        "gamma": 0.003,
+        "macro_f1": 0.8256
+      },
+      {
+        "C": 100,
+        "gamma": 0.01,
+        "macro_f1": 0.8017
+      },
+      {
+        "C": 100,
+        "gamma": 0.03,
+        "macro_f1": 0.7984
+      }
+    ]
+  },
+  "svm_b0.1": {
+    "best": {
+      "C": 100,
+      "gamma": 0.01
+    },
+    "grid": [
+      {
+        "C": 1,
+        "gamma": 0.003,
+        "macro_f1": 0.8902
+      },
+      {
+        "C": 1,
+        "gamma": 0.01,
+        "macro_f1": 0.905
+      },
+      {
+        "C": 1,
+        "gamma": 0.03,
+        "macro_f1": 0.9061
+      },
+      {
+        "C": 10,
+        "gamma": 0.003,
+        "macro_f1": 0.9159
+      },
+      {
+        "C": 10,
+        "gamma": 0.01,
+        "macro_f1": 0.9193
+      },
+      {
+        "C": 10,
+        "gamma": 0.03,
+        "macro_f1": 0.9114
+      },
+      {
+        "C": 100,
+        "gamma": 0.003,
+        "macro_f1": 0.9194
+      },
+      {
+        "C": 100,
+        "gamma": 0.01,
+        "macro_f1": 0.9232
+      },
+      {
+        "C": 100,
+        "gamma": 0.03,
+        "macro_f1": 0.9107
+      }
+    ]
+  },
+  "svm_b1.0": {
+    "best": {
+      "C": 100,
+      "gamma": 0.003
+    },
+    "grid": [
+      {
+        "C": 1,
+        "gamma": 0.003,
+        "macro_f1": 0.9358
+      },
+      {
+        "C": 1,
+        "gamma": 0.01,
+        "macro_f1": 0.9416
+      },
+      {
+        "C": 1,
+        "gamma": 0.03,
+        "macro_f1": 0.9478
+      },
+      {
+        "C": 10,
+        "gamma": 0.003,
+        "macro_f1": 0.9499
+      },
+      {
+        "C": 10,
+        "gamma": 0.01,
+        "macro_f1": 0.9561
+      },
+      {
+        "C": 10,
+        "gamma": 0.03,
+        "macro_f1": 0.9581
+      },
+      {
+        "C": 100,
+        "gamma": 0.003,
+        "macro_f1": 0.961
+      },
+      {
+        "C": 100,
+        "gamma": 0.01,
+        "macro_f1": 0.957
+      },
+      {
+        "C": 100,
+        "gamma": 0.03,
+        "macro_f1": 0.9585
+      }
+    ]
+  }
+}

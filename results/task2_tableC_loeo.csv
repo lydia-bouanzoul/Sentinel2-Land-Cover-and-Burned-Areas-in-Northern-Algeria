@@ -1,0 +1,5 @@
+,iou,iou,dice,dice,precision,precision,recall,recall
+,mean,std,mean,std,mean,std,mean,std
+method,,,,,,,,
+dNBR >= 0.27 (pre + post),0.97,0.011,0.985,0.005,0.983,0.007,0.986,0.005
+pixel RF (post only),0.858,0.065,0.923,0.036,0.913,0.057,0.936,0.062
