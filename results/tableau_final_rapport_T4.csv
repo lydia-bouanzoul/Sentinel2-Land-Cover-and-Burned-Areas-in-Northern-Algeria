@@ -1,0 +1,13 @@
+Budget,Méthode,Macro-F1 moyen,Écart-type
+1 %,avg,0.9173,0.0126
+1 %,xgb_both,0.8926,0.0127
+1 %,stack,0.8885,0.0128
+1 %,xgb_ssl,0.8778,0.0052
+1 %,xgb_classical,0.8221,0.0019
+1 %,bagging,0.8155,0.0052
+10 %,avg,0.9565,0.0028
+10 %,xgb_both,0.9504,0.002
+10 %,xgb_ssl,0.9483,0.0015
+10 %,stack,0.945,0.001
+10 %,xgb_classical,0.9165,0.0041
+10 %,bagging,0.8884,0.0035
