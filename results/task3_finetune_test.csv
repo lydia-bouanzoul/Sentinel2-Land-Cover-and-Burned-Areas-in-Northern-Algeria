@@ -1,0 +1,6 @@
+method,1% labels,10% labels,100% labels
+"ResNet-18 from scratch, fine-tuned",0.752 ± 0.018,0.935 ± 0.001,
+"SimCLR Run A, linear probe",0.912 ± 0.012,0.952 ± 0.002,0.967 ± 0.000
+"SimCLR Run A, fine-tuned",0.902 ± 0.008,0.960 ± 0.002,
+"SimCLR Run B, linear probe",0.882 ± 0.002,0.936 ± 0.003,0.954 ± 0.000
+"SimCLR Run B, fine-tuned",0.863 ± 0.007,0.947 ± 0.001,

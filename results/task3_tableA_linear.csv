@@ -1,0 +1,7 @@
+method,1% labels,10% labels,100% labels
+"SimCLR ResNet-18, Run A (EuroSAT only), ours",0.912 ± 0.012,0.952 ± 0.002,0.967 ± 0.000
+"SimCLR ResNet-18, Run B (EuroSAT + Algeria), ours",0.882 ± 0.002,0.936 ± 0.003,0.954 ± 0.000
+SSL4EO-S12 MoCo ResNet-50 (13 bands),0.940 ± 0.006,0.969 ± 0.001,0.982 ± 0.000
+ImageNet ResNet-50 (RGB),0.851 ± 0.005,0.933 ± 0.001,0.957 ± 0.000
+ImageNet ResNet-50 (13 bands),0.825 ± 0.006,0.901 ± 0.004,0.930 ± 0.000
+"Convolutional autoencoder (256, 13 bands)",0.536 ± 0.020,0.676 ± 0.007,0.798 ± 0.000

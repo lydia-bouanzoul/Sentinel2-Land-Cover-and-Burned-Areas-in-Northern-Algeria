@@ -1,0 +1,10 @@
+,Forest,Crops,Grass,BuiltUp,Water
+"SimCLR Run A, linear (100%)",0.0,0.92,0.3,0.962,1.0
+"SimCLR Run B, linear (100%)",0.0,0.96,0.45,0.962,1.0
+"SSL4EO-S12, linear (100%)",0.013,0.88,0.2,0.962,1.0
+"ImageNet RGB, linear (100%)",0.0,0.92,0.575,0.885,0.605
+"ImageNet 13-band, linear (100%)",0.138,0.8,0.425,0.962,0.816
+"Autoencoder, linear (100%)",0.0,0.64,0.35,0.5,0.947
+"SimCLR Run A, fine-tuned (10%)",0.0,0.96,0.367,0.962,1.0
+"SimCLR Run B, fine-tuned (10%)",0.0,0.933,0.342,0.962,1.0
+"From scratch, fine-tuned (10%)",0.0,0.747,0.292,0.91,0.868

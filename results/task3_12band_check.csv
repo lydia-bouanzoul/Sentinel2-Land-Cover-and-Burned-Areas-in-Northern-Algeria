@@ -1,0 +1,3 @@
+encoder,"EuroSAT test, 13 bands","EuroSAT test, 12 bands","Algeria, 13 bands","Algeria, 12 bands"
+SimCLR Run B,0.954,0.955,0.552,0.551
+SimCLR Run A,0.967,0.966,0.527,0.527

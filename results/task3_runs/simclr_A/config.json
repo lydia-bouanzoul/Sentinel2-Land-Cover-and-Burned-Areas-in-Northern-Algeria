@@ -1,0 +1,18 @@
+{
+ "run": "A",
+ "use_algeria": false,
+ "epochs": 100,
+ "steps_per_epoch": 173,
+ "bs": 256,
+ "lr": 0.001,
+ "wd": 0.0001,
+ "warmup_epochs": 5,
+ "temperature": 0.2,
+ "band_drop_p": 0.5,
+ "save_every": 5,
+ "knn_every": 10,
+ "seed": 0,
+ "ckpt_root": "/content/drive/MyDrive/task3_ssl",
+ "max_steps": null,
+ "n_patches": 18900
+}

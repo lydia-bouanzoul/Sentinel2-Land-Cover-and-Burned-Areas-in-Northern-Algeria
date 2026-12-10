@@ -1,0 +1,7 @@
+,Forest,Crops,Grass,BuiltUp,Water
+"SimCLR ResNet-18, Run A (EuroSAT only), ours",0.0,0.92,0.3,0.962,1.0
+"SimCLR ResNet-18, Run B (EuroSAT + Algeria), ours",0.0,0.96,0.45,0.962,1.0
+SSL4EO-S12 MoCo ResNet-50 (13 bands),0.012,0.88,0.2,0.962,1.0
+ImageNet ResNet-50 (RGB),0.0,0.92,0.575,0.885,0.605
+ImageNet ResNet-50 (13 bands),0.138,0.8,0.425,0.962,0.816
+"Convolutional autoencoder (256, 13 bands)",0.0,0.64,0.35,0.5,0.947
