@@ -1,0 +1,24 @@
+{
+  "model": "unet_scratch",
+  "seed": 1,
+  "train_fraction": 1.0,
+  "best_epoch": 17,
+  "best_val": {
+    "iou": 0.909304940374787,
+    "dice": 0.9524983894885801,
+    "precision": 0.9542403970265912,
+    "recall": 0.9507627305826107,
+    "burned_px": 280702,
+    "epoch": 17
+  },
+  "epochs_run": 27,
+  "threshold": 0.6,
+  "val_at_threshold": {
+    "iou": 0.9098109254520788,
+    "dice": 0.9527759144395028,
+    "precision": 0.9620372690658038,
+    "recall": 0.9436911742702225,
+    "burned_px": 280702
+  },
+  "out_dir": "/content/drive/MyDrive/task5/runs/main/unet_scratch_seed1_frac1.0"
+}

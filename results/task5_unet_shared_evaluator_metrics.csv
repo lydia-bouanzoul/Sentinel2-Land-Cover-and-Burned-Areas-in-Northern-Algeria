@@ -1,0 +1,101 @@
+method,split,level,event,threshold,n_tiles,n_valid_px,n_gt_burned_px,tp,fp,fn,tn,iou,dice,precision,recall,iou_ci_low,iou_ci_high,dice_ci_low,dice_ci_high,note
+unet,train,event,event_A_Tizi_Ouzou_2021,0.55,484,1982464,1115815,1071068,42671,44747,823978,0.9245,0.9608,0.9617,0.9599,0.9177,0.9307,0.9571,0.9641,
+unet,train,event,event_B_Bejaia_2023,0.55,484,1861568,916807,906876,13135,9931,931626,0.9752,0.9874,0.9857,0.9892,0.9715,0.9787,0.9856,0.9892,
+unet,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977944,55806,54678,1755604,0.9498,0.9741,0.9737,0.9746,,,,,mean of per-event values
+unet,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977944,55806,54678,1755604,0.9471,0.9728,0.9726,0.9731,,,,,all pixels of the split pooled
+unet,val,event,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,0.8953,0.931,0.9447,0.9643,
+unet,val,macro_avg,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,,,,,mean of per-event values
+unet,val,pooled,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,,,,,all pixels of the split pooled
+unet,test,event,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,0.8107,0.8703,0.8954,0.9306,
+unet,test,macro_avg,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,,,,,mean of per-event values
+unet,test,pooled,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,,,,,all pixels of the split pooled
+unet_imagenet_seed0,train,event,event_A_Tizi_Ouzou_2021,0.45,484,1982464,1115815,1085698,110507,30117,756142,0.8853,0.9392,0.9076,0.973,0.8751,0.8942,0.9334,0.9442,
+unet_imagenet_seed0,train,event,event_B_Bejaia_2023,0.45,484,1861568,916807,905264,22771,11543,921990,0.9635,0.9814,0.9755,0.9874,0.9584,0.9684,0.9787,0.9839,
+unet_imagenet_seed0,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.45,968,3844032,2032622,1990962,133278,41660,1678132,0.9244,0.9603,0.9415,0.9802,,,,,mean of per-event values
+unet_imagenet_seed0,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.45,968,3844032,2032622,1990962,133278,41660,1678132,0.9192,0.9579,0.9373,0.9795,,,,,all pixels of the split pooled
+unet_imagenet_seed0,val,event,event_C_Eltarf_2022,0.45,462,1885599,280702,263765,13265,16937,1591632,0.8973,0.9458,0.9521,0.9397,0.8745,0.9169,0.933,0.9566,
+unet_imagenet_seed0,val,macro_avg,event_C_Eltarf_2022,0.45,462,1885599,280702,263765,13265,16937,1591632,0.8973,0.9458,0.9521,0.9397,,,,,mean of per-event values
+unet_imagenet_seed0,val,pooled,event_C_Eltarf_2022,0.45,462,1885599,280702,263765,13265,16937,1591632,0.8973,0.9458,0.9521,0.9397,,,,,all pixels of the split pooled
+unet_imagenet_seed0,test,event,event_D_jijel_2026,0.45,484,1982138,355233,313497,13613,41736,1613292,0.8499,0.9189,0.9584,0.8825,0.8202,0.8747,0.9012,0.9332,
+unet_imagenet_seed0,test,macro_avg,event_D_jijel_2026,0.45,484,1982138,355233,313497,13613,41736,1613292,0.8499,0.9189,0.9584,0.8825,,,,,mean of per-event values
+unet_imagenet_seed0,test,pooled,event_D_jijel_2026,0.45,484,1982138,355233,313497,13613,41736,1613292,0.8499,0.9189,0.9584,0.8825,,,,,all pixels of the split pooled
+unet_imagenet_seed1,train,event,event_A_Tizi_Ouzou_2021,0.45,484,1982464,1115815,1083746,55858,32069,810791,0.925,0.961,0.951,0.9713,0.9185,0.931,0.9575,0.9643,
+unet_imagenet_seed1,train,event,event_B_Bejaia_2023,0.45,484,1861568,916807,908556,14627,8251,930134,0.9754,0.9876,0.9842,0.991,0.9716,0.979,0.9856,0.9894,
+unet_imagenet_seed1,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.45,968,3844032,2032622,1992302,70485,40320,1740925,0.9502,0.9743,0.9676,0.9811,,,,,mean of per-event values
+unet_imagenet_seed1,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.45,968,3844032,2032622,1992302,70485,40320,1740925,0.9473,0.9729,0.9658,0.9802,,,,,all pixels of the split pooled
+unet_imagenet_seed1,val,event,event_C_Eltarf_2022,0.45,462,1885599,280702,267341,12754,13361,1592143,0.911,0.9534,0.9545,0.9524,0.8915,0.9281,0.9426,0.9627,
+unet_imagenet_seed1,val,macro_avg,event_C_Eltarf_2022,0.45,462,1885599,280702,267341,12754,13361,1592143,0.911,0.9534,0.9545,0.9524,,,,,mean of per-event values
+unet_imagenet_seed1,val,pooled,event_C_Eltarf_2022,0.45,462,1885599,280702,267341,12754,13361,1592143,0.911,0.9534,0.9545,0.9524,,,,,all pixels of the split pooled
+unet_imagenet_seed1,test,event,event_D_jijel_2026,0.45,484,1982138,355233,314010,9657,41223,1617248,0.8606,0.9251,0.9702,0.884,0.83,0.8849,0.9071,0.939,
+unet_imagenet_seed1,test,macro_avg,event_D_jijel_2026,0.45,484,1982138,355233,314010,9657,41223,1617248,0.8606,0.9251,0.9702,0.884,,,,,mean of per-event values
+unet_imagenet_seed1,test,pooled,event_D_jijel_2026,0.45,484,1982138,355233,314010,9657,41223,1617248,0.8606,0.9251,0.9702,0.884,,,,,all pixels of the split pooled
+unet_imagenet_seed2,train,event,event_A_Tizi_Ouzou_2021,0.55,484,1982464,1115815,1071068,42671,44747,823978,0.9245,0.9608,0.9617,0.9599,0.9177,0.9307,0.9571,0.9641,
+unet_imagenet_seed2,train,event,event_B_Bejaia_2023,0.55,484,1861568,916807,906876,13135,9931,931626,0.9752,0.9874,0.9857,0.9892,0.9715,0.9787,0.9856,0.9892,
+unet_imagenet_seed2,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977944,55806,54678,1755604,0.9498,0.9741,0.9737,0.9746,,,,,mean of per-event values
+unet_imagenet_seed2,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977944,55806,54678,1755604,0.9471,0.9728,0.9726,0.9731,,,,,all pixels of the split pooled
+unet_imagenet_seed2,val,event,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,0.8953,0.931,0.9447,0.9643,
+unet_imagenet_seed2,val,macro_avg,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,,,,,mean of per-event values
+unet_imagenet_seed2,val,pooled,event_C_Eltarf_2022,0.55,462,1885599,280702,266716,10948,13986,1593949,0.9145,0.9553,0.9606,0.9502,,,,,all pixels of the split pooled
+unet_imagenet_seed2,test,event,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,0.8107,0.8703,0.8954,0.9306,
+unet_imagenet_seed2,test,macro_avg,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,,,,,mean of per-event values
+unet_imagenet_seed2,test,pooled,event_D_jijel_2026,0.55,484,1982138,355233,306498,8107,48735,1618798,0.8436,0.9151,0.9742,0.8628,,,,,all pixels of the split pooled
+unet_scratch_seed0,train,event,event_A_Tizi_Ouzou_2021,0.55,484,1982464,1115815,1061958,51507,53857,815142,0.9097,0.9527,0.9537,0.9517,0.9017,0.9172,0.9483,0.9568,
+unet_scratch_seed0,train,event,event_B_Bejaia_2023,0.55,484,1861568,916807,896708,10272,20099,934489,0.9672,0.9833,0.9887,0.9781,0.9624,0.972,0.9808,0.9858,
+unet_scratch_seed0,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1958666,61779,73956,1749631,0.9385,0.968,0.9712,0.9649,,,,,mean of per-event values
+unet_scratch_seed0,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1958666,61779,73956,1749631,0.9352,0.9665,0.9694,0.9636,,,,,all pixels of the split pooled
+unet_scratch_seed0,val,event,event_C_Eltarf_2022,0.55,462,1885599,280702,266869,13431,13833,1591466,0.9073,0.9514,0.9521,0.9507,0.8862,0.9247,0.9397,0.9609,
+unet_scratch_seed0,val,macro_avg,event_C_Eltarf_2022,0.55,462,1885599,280702,266869,13431,13833,1591466,0.9073,0.9514,0.9521,0.9507,,,,,mean of per-event values
+unet_scratch_seed0,val,pooled,event_C_Eltarf_2022,0.55,462,1885599,280702,266869,13431,13833,1591466,0.9073,0.9514,0.9521,0.9507,,,,,all pixels of the split pooled
+unet_scratch_seed0,test,event,event_D_jijel_2026,0.55,484,1982138,355233,303869,8244,51364,1618661,0.836,0.9107,0.9736,0.8554,0.8031,0.8633,0.8908,0.9266,
+unet_scratch_seed0,test,macro_avg,event_D_jijel_2026,0.55,484,1982138,355233,303869,8244,51364,1618661,0.836,0.9107,0.9736,0.8554,,,,,mean of per-event values
+unet_scratch_seed0,test,pooled,event_D_jijel_2026,0.55,484,1982138,355233,303869,8244,51364,1618661,0.836,0.9107,0.9736,0.8554,,,,,all pixels of the split pooled
+unet_scratch_seed1,train,event,event_A_Tizi_Ouzou_2021,0.6,484,1982464,1115815,1057137,52960,58678,813689,0.9045,0.9498,0.9523,0.9474,0.8959,0.9122,0.9451,0.9541,
+unet_scratch_seed1,train,event,event_B_Bejaia_2023,0.6,484,1861568,916807,902264,14863,14543,929898,0.9684,0.984,0.9838,0.9841,0.9634,0.9731,0.9813,0.9864,
+unet_scratch_seed1,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.6,968,3844032,2032622,1959401,67823,73221,1743587,0.9365,0.9669,0.9681,0.9657,,,,,mean of per-event values
+unet_scratch_seed1,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.6,968,3844032,2032622,1959401,67823,73221,1743587,0.9329,0.9653,0.9665,0.964,,,,,all pixels of the split pooled
+unet_scratch_seed1,val,event,event_C_Eltarf_2022,0.6,462,1885599,280702,264898,10454,15804,1594443,0.9098,0.9528,0.962,0.9437,0.8891,0.9273,0.9413,0.9623,
+unet_scratch_seed1,val,macro_avg,event_C_Eltarf_2022,0.6,462,1885599,280702,264898,10454,15804,1594443,0.9098,0.9528,0.962,0.9437,,,,,mean of per-event values
+unet_scratch_seed1,val,pooled,event_C_Eltarf_2022,0.6,462,1885599,280702,264898,10454,15804,1594443,0.9098,0.9528,0.962,0.9437,,,,,all pixels of the split pooled
+unet_scratch_seed1,test,event,event_D_jijel_2026,0.6,484,1982138,355233,307830,12509,47403,1614396,0.8371,0.9113,0.961,0.8666,0.8036,0.8647,0.8911,0.9275,
+unet_scratch_seed1,test,macro_avg,event_D_jijel_2026,0.6,484,1982138,355233,307830,12509,47403,1614396,0.8371,0.9113,0.961,0.8666,,,,,mean of per-event values
+unet_scratch_seed1,test,pooled,event_D_jijel_2026,0.6,484,1982138,355233,307830,12509,47403,1614396,0.8371,0.9113,0.961,0.8666,,,,,all pixels of the split pooled
+unet_scratch_seed2,train,event,event_A_Tizi_Ouzou_2021,0.35,484,1982464,1115815,1073694,75734,42121,790915,0.9011,0.948,0.9341,0.9623,0.8922,0.9094,0.943,0.9526,
+unet_scratch_seed2,train,event,event_B_Bejaia_2023,0.35,484,1861568,916807,906874,21236,9933,923525,0.9668,0.9831,0.9771,0.9892,0.9616,0.9715,0.9804,0.9856,
+unet_scratch_seed2,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.35,968,3844032,2032622,1980568,96970,52054,1714440,0.934,0.9655,0.9556,0.9758,,,,,mean of per-event values
+unet_scratch_seed2,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.35,968,3844032,2032622,1980568,96970,52054,1714440,0.93,0.9637,0.9533,0.9744,,,,,all pixels of the split pooled
+unet_scratch_seed2,val,event,event_C_Eltarf_2022,0.35,462,1885599,280702,265411,11941,15291,1592956,0.9069,0.9512,0.9569,0.9455,0.8866,0.9246,0.9399,0.9608,
+unet_scratch_seed2,val,macro_avg,event_C_Eltarf_2022,0.35,462,1885599,280702,265411,11941,15291,1592956,0.9069,0.9512,0.9569,0.9455,,,,,mean of per-event values
+unet_scratch_seed2,val,pooled,event_C_Eltarf_2022,0.35,462,1885599,280702,265411,11941,15291,1592956,0.9069,0.9512,0.9569,0.9455,,,,,all pixels of the split pooled
+unet_scratch_seed2,test,event,event_D_jijel_2026,0.35,484,1982138,355233,312778,14705,42455,1612200,0.8455,0.9163,0.9551,0.8805,0.8138,0.871,0.8974,0.9311,
+unet_scratch_seed2,test,macro_avg,event_D_jijel_2026,0.35,484,1982138,355233,312778,14705,42455,1612200,0.8455,0.9163,0.9551,0.8805,,,,,mean of per-event values
+unet_scratch_seed2,test,pooled,event_D_jijel_2026,0.35,484,1982138,355233,312778,14705,42455,1612200,0.8455,0.9163,0.9551,0.8805,,,,,all pixels of the split pooled
+unet_simclr_seed0,train,event,event_A_Tizi_Ouzou_2021,0.75,484,1982464,1115815,1049134,24006,66681,842643,0.9204,0.9586,0.9776,0.9402,0.9133,0.9269,0.9547,0.962,
+unet_simclr_seed0,train,event,event_B_Bejaia_2023,0.75,484,1861568,916807,901719,8264,15088,936497,0.9748,0.9872,0.9909,0.9835,0.9712,0.9784,0.9854,0.9891,
+unet_simclr_seed0,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.75,968,3844032,2032622,1950853,32270,81769,1779140,0.9476,0.9729,0.9843,0.9619,,,,,mean of per-event values
+unet_simclr_seed0,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.75,968,3844032,2032622,1950853,32270,81769,1779140,0.9448,0.9716,0.9837,0.9598,,,,,all pixels of the split pooled
+unet_simclr_seed0,val,event,event_C_Eltarf_2022,0.75,462,1885599,280702,265796,10426,14906,1594471,0.913,0.9545,0.9623,0.9469,0.8933,0.9303,0.9436,0.9639,
+unet_simclr_seed0,val,macro_avg,event_C_Eltarf_2022,0.75,462,1885599,280702,265796,10426,14906,1594471,0.913,0.9545,0.9623,0.9469,,,,,mean of per-event values
+unet_simclr_seed0,val,pooled,event_C_Eltarf_2022,0.75,462,1885599,280702,265796,10426,14906,1594471,0.913,0.9545,0.9623,0.9469,,,,,all pixels of the split pooled
+unet_simclr_seed0,test,event,event_D_jijel_2026,0.75,484,1982138,355233,296152,6658,59081,1620247,0.8183,0.9001,0.978,0.8337,0.7834,0.8472,0.8786,0.9173,
+unet_simclr_seed0,test,macro_avg,event_D_jijel_2026,0.75,484,1982138,355233,296152,6658,59081,1620247,0.8183,0.9001,0.978,0.8337,,,,,mean of per-event values
+unet_simclr_seed0,test,pooled,event_D_jijel_2026,0.75,484,1982138,355233,296152,6658,59081,1620247,0.8183,0.9001,0.978,0.8337,,,,,all pixels of the split pooled
+unet_simclr_seed1,train,event,event_A_Tizi_Ouzou_2021,0.55,484,1982464,1115815,1075434,53792,40381,812857,0.9195,0.9581,0.9524,0.9638,0.9124,0.926,0.9542,0.9616,
+unet_simclr_seed1,train,event,event_B_Bejaia_2023,0.55,484,1861568,916807,906104,14485,10703,930276,0.973,0.9863,0.9843,0.9883,0.969,0.9769,0.9842,0.9883,
+unet_simclr_seed1,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1981538,68277,51084,1743133,0.9463,0.9722,0.9684,0.976,,,,,mean of per-event values
+unet_simclr_seed1,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1981538,68277,51084,1743133,0.9432,0.9708,0.9667,0.9749,,,,,all pixels of the split pooled
+unet_simclr_seed1,val,event,event_C_Eltarf_2022,0.55,462,1885599,280702,266507,11190,14195,1593707,0.913,0.9545,0.9597,0.9494,0.8924,0.9299,0.9432,0.9637,
+unet_simclr_seed1,val,macro_avg,event_C_Eltarf_2022,0.55,462,1885599,280702,266507,11190,14195,1593707,0.913,0.9545,0.9597,0.9494,,,,,mean of per-event values
+unet_simclr_seed1,val,pooled,event_C_Eltarf_2022,0.55,462,1885599,280702,266507,11190,14195,1593707,0.913,0.9545,0.9597,0.9494,,,,,all pixels of the split pooled
+unet_simclr_seed1,test,event,event_D_jijel_2026,0.55,484,1982138,355233,307235,9143,47998,1617762,0.8432,0.9149,0.9711,0.8649,0.8113,0.87,0.8958,0.9305,
+unet_simclr_seed1,test,macro_avg,event_D_jijel_2026,0.55,484,1982138,355233,307235,9143,47998,1617762,0.8432,0.9149,0.9711,0.8649,,,,,mean of per-event values
+unet_simclr_seed1,test,pooled,event_D_jijel_2026,0.55,484,1982138,355233,307235,9143,47998,1617762,0.8432,0.9149,0.9711,0.8649,,,,,all pixels of the split pooled
+unet_simclr_seed2,train,event,event_A_Tizi_Ouzou_2021,0.55,484,1982464,1115815,1070642,49084,45173,817565,0.9191,0.9578,0.9562,0.9595,0.912,0.9256,0.954,0.9613,
+unet_simclr_seed2,train,event,event_B_Bejaia_2023,0.55,484,1861568,916807,906446,14846,10361,929915,0.9729,0.9863,0.9839,0.9887,0.9689,0.9768,0.9842,0.9883,
+unet_simclr_seed2,train,macro_avg,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977088,63930,55534,1747480,0.946,0.972,0.9701,0.9741,,,,,mean of per-event values
+unet_simclr_seed2,train,pooled,event_A_Tizi_Ouzou_2021+event_B_Bejaia_2023,0.55,968,3844032,2032622,1977088,63930,55534,1747480,0.943,0.9707,0.9687,0.9727,,,,,all pixels of the split pooled
+unet_simclr_seed2,val,event,event_C_Eltarf_2022,0.55,462,1885599,280702,267193,12486,13509,1592411,0.9113,0.9536,0.9554,0.9519,0.8922,0.928,0.943,0.9627,
+unet_simclr_seed2,val,macro_avg,event_C_Eltarf_2022,0.55,462,1885599,280702,267193,12486,13509,1592411,0.9113,0.9536,0.9554,0.9519,,,,,mean of per-event values
+unet_simclr_seed2,val,pooled,event_C_Eltarf_2022,0.55,462,1885599,280702,267193,12486,13509,1592411,0.9113,0.9536,0.9554,0.9519,,,,,all pixels of the split pooled
+unet_simclr_seed2,test,event,event_D_jijel_2026,0.55,484,1982138,355233,311149,9676,44084,1617229,0.8527,0.9205,0.9698,0.8759,0.8215,0.877,0.902,0.9345,
+unet_simclr_seed2,test,macro_avg,event_D_jijel_2026,0.55,484,1982138,355233,311149,9676,44084,1617229,0.8527,0.9205,0.9698,0.8759,,,,,mean of per-event values
+unet_simclr_seed2,test,pooled,event_D_jijel_2026,0.55,484,1982138,355233,311149,9676,44084,1617229,0.8527,0.9205,0.9698,0.8759,,,,,all pixels of the split pooled

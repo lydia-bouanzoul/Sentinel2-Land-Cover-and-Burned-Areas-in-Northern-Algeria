@@ -1,0 +1,25 @@
+{
+  "runs": 9,
+  "fn_pixels_any_run": 76386,
+  "fn_made_by_all_runs": 0.3174141858455738,
+  "fn_made_by_most_runs": 0.5959730840729976,
+  "fn_made_by_one_run": 0.16684994632524286,
+  "fp_pixels_any_run": 23680,
+  "fp_made_by_all_runs": 0.1424831081081081,
+  "fp_made_by_most_runs": 0.3657094594594595,
+  "fp_made_by_one_run": 0.319214527027027,
+  "event": "event_D_jijel_2026",
+  "main_runs": [
+    "unet_imagenet_seed0_frac1.0",
+    "unet_imagenet_seed1_frac1.0",
+    "unet_imagenet_seed2_frac1.0",
+    "unet_scratch_seed0_frac1.0",
+    "unet_scratch_seed1_frac1.0",
+    "unet_scratch_seed2_frac1.0",
+    "unet_simclr_seed0_frac1.0",
+    "unet_simclr_seed1_frac1.0",
+    "unet_simclr_seed2_frac1.0"
+  ],
+  "edge_px": 2,
+  "res_m": 10
+}

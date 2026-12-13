@@ -1,0 +1,62 @@
+{
+  "unet": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.9145
+    }
+  },
+  "unet_imagenet_seed0": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.45,
+      "val_iou": 0.8973
+    }
+  },
+  "unet_imagenet_seed1": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.45,
+      "val_iou": 0.911
+    }
+  },
+  "unet_imagenet_seed2": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.9145
+    }
+  },
+  "unet_scratch_seed0": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.9073
+    }
+  },
+  "unet_scratch_seed1": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.6,
+      "val_iou": 0.9098
+    }
+  },
+  "unet_scratch_seed2": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.35,
+      "val_iou": 0.9069
+    }
+  },
+  "unet_simclr_seed0": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.75,
+      "val_iou": 0.913
+    }
+  },
+  "unet_simclr_seed1": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.913
+    }
+  },
+  "unet_simclr_seed2": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.9113
+    }
+  }
+}

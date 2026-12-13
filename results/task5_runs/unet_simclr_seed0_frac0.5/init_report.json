@@ -1,0 +1,7 @@
+{
+  "source": "/content/drive/MyDrive/task5/task3_for_T5/simclr_B_encoder_12bands.pt",
+  "copied": 120,
+  "adapted": [],
+  "skipped": [],
+  "model": "unet_simclr"
+}

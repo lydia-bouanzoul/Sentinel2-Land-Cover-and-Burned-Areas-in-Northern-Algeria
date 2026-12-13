@@ -1,0 +1,58 @@
+{
+  "task": "T5 burned-area segmentation, student 2 (U-Net)",
+  "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B11",
+    "B12",
+    "B8A"
+  ],
+  "input": "post-fire bands only: the masks come from dNBR, a model given both dates could relearn it",
+  "tile": 64,
+  "train_mask": "mask",
+  "eval_mask": "mask_manual",
+  "seed": 2,
+  "train_fraction": 0.5,
+  "epochs": 60,
+  "patience": 10,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "scheduler": "cosine annealing over epochs",
+  "pos_weight": null,
+  "dice_weight": 1.0,
+  "threshold": 0.5,
+  "amp": true,
+  "models": {
+    "unet_scratch": {
+      "init": "random",
+      "encoder_lr_mult": 1.0
+    },
+    "unet_imagenet": {
+      "init": "torchvision resnet18 IMAGENET1K_V1, conv1 adapted to 12 bands",
+      "encoder_lr_mult": 0.1
+    },
+    "unet_simclr": {
+      "init": "Task 3 SimCLR run B",
+      "encoder_lr_mult": 0.1,
+      "checkpoint": "/content/drive/MyDrive/task5/task3_for_T5/simclr_B_encoder_12bands.pt"
+    }
+  },
+  "model": "unet_simclr",
+  "model_cfg": {
+    "init": "Task 3 SimCLR run B",
+    "encoder_lr_mult": 0.1,
+    "checkpoint": "/content/drive/MyDrive/task5/task3_for_T5/simclr_B_encoder_12bands.pt"
+  },
+  "pos_weight_used": 0.9113364787837938,
+  "n_train_tiles": 484,
+  "n_val_tiles": 462,
+  "device": "cuda"
+}

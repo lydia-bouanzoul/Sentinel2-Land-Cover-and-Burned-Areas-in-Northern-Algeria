@@ -1,0 +1,24 @@
+{
+  "model": "unet_simclr",
+  "seed": 1,
+  "train_fraction": 0.25,
+  "best_epoch": 2,
+  "best_val": {
+    "iou": 0.8628532235939643,
+    "dice": 0.9263781093061958,
+    "precision": 0.9584847584436166,
+    "recall": 0.8963527156913738,
+    "burned_px": 280702,
+    "epoch": 2
+  },
+  "epochs_run": 12,
+  "threshold": 0.5,
+  "val_at_threshold": {
+    "iou": 0.8628410540610982,
+    "dice": 0.926371095569379,
+    "precision": 0.9584982571096592,
+    "recall": 0.8963277782131941,
+    "burned_px": 280702
+  },
+  "out_dir": "/content/drive/MyDrive/task5/runs/main/unet_simclr_seed1_frac0.25"
+}
