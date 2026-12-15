@@ -64,3 +64,17 @@ fires = BurnedAreaDataset('/content/drive/MyDrive/pattern_recognition/algeria_pr
 ```bash
 python scripts/check_leakage.py
 ```
+
+
+## Task 5 — Burned-Area Segmentation (Part 1, Student 1)
+
+Full baseline pipeline (A1–A9): preprocessing and mask audit, event-safe splits, dNBR thresholding (Key & Benson, 0.27 frozen on validation), pixel-level Random Forest, the shared evaluation framework used by Part 2, and a Streamlit demo with four bundled sample tiles.
+
+```bash
+cd task5_part1
+pip install -r requirements.txt
+python -m src.demo_predict
+streamlit run app/streamlit_app.py
+```
+
+The full reproduce-in-order recipe is in [task5_part1/README.md](task5_part1/README.md). The report is [Task 5 Part 1 Report Burned-Area Baselines dNBR RF and Shared Evaluation.pdf](rapport_files/Task%205%20Part%201%20Report%20Burned-Area%20Baselines%20dNBR%20RF%20and%20Shared%20Evaluation.pdf). Large source data and generated model and prediction files are excluded from git; configure `T5_DRIVE` as described in the package README for the full pipeline.

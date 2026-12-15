@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-12",
+  "events": [
+    {
+      "event": "event_A_Tizi_Ouzou_2021",
+      "checks": {
+        "tile_shape": "(484, 12, 64, 64) X_pre (484, 12, 64, 64) mask (484, 64, 64)",
+        "bands_match_meta": true,
+        "dtypes": "X uint16, X_pre uint16, mask uint8, dnbr float16",
+        "mask_values": [
+          0,
+          1
+        ],
+        "full_scene_shape": "1414x1420",
+        "origins_on_grid": true,
+        "origins_inside_scene": true,
+        "n_tiles_matches_meta": true,
+        "dnbr_tile_vs_full_maxdiff_p95": 1.09139,
+        "post_tile_vs_full_maxdiff_p95": 0.46107,
+        "georef": "EPSG:32631 @ 10 m, transform [10.0, 0.0, 602190.0, 0.0, -10.0, 4052500.0]"
+      },
+      "band_summary": {
+        "B01": {
+          "pre_mean": 0.0397,
+          "pre_p99": 0.0915,
+          "post_mean": 0.0409,
+          "post_p99": 0.0873
+        },
+        "B02": {
+          "pre_mean": 0.0517,
+          "pre_p99": 0.146,
+          "post_mean": 0.0529,
+          "post_p99": 0.1394
+        },
+        "B03": {
+          "pre_mean": 0.0797,
+          "pre_p99": 0.1938,
+          "post_mean": 0.0735,
+          "post_p99": 0.1844
+        },
+        "B04": {
+          "pre_mean": 0.0862,
+          "pre_p99": 0.2478,
+          "post_mean": 0.0966,
+          "post_p99": 0.2366
+        },
+        "B05": {
+          "pre_mean": 0.128,
+          "pre_p99": 0.2662,
+          "post_mean": 0.1187,
+          "post_p99": 0.2523
+        },
+        "B06": {
+          "pre_mean": 0.2162,
+          "pre_p99": 0.3231,
+          "post_mean": 0.1442,
+          "post_p99": 0.2882
+        },
+        "B07": {
+          "pre_mean": 0.2443,
+          "pre_p99": 0.36,
+          "post_mean": 0.1589,
+          "post_p99": 0.314
+        },
+        "B08": {
+          "pre_mean": 0.2532,
+          "pre_p99": 0.3818,
+          "post_mean": 0.1666,
+          "post_p99": 0.3362
+        },
+        "B09": {
+          "pre_mean": 0.2649,
+          "pre_p99": 0.3677,
+          "post_mean": 0.1762,
+          "post_p99": 0.3298
+        },
+        "B11": {
+          "pre_mean": 0.2239,
+          "pre_p99": 0.4077,
+          "post_mean": 0.2311,
+          "post_p99": 0.4044
+        },
+        "B12": {
+          "pre_mean": 0.1458,
+          "pre_p99": 0.3192,
+          "post_mean": 0.204,
+          "post_p99": 0.3608
+        },
+        "B8A": {
+          "pre_mean": 0.2646,
+          "pre_p99": 0.386,
+          "post_mean": 0.1761,
+          "post_p99": 0.3422
+        }
+      },
+      "valid_fraction": 1.0,
+      "invalid_tiles": 0
+    },
+    {
+      "event": "event_B_Bejaia_2023",
+      "checks": {
+        "tile_shape": "(484, 12, 64, 64) X_pre (484, 12, 64, 64) mask (484, 64, 64)",
+        "bands_match_meta": true,
+        "dtypes": "X uint16, X_pre uint16, mask uint8, dnbr float16",
+        "mask_values": [
+          0,
+          1,
+          255
+        ],
+        "full_scene_shape": "1423x1427",
+        "origins_on_grid": true,
+        "origins_inside_scene": true,
+        "n_tiles_matches_meta": true,
+        "dnbr_tile_vs_full_maxdiff_p95": 1.29681,
+        "post_tile_vs_full_maxdiff_p95": 0.38924,
+        "georef": "EPSG:32631 @ 10 m, transform [10.0, 0.0, 652510.0, 0.0, -10.0, 4082600.0]"
+      },
+      "band_summary": {
+        "B01": {
+          "pre_mean": 0.0186,
+          "pre_p99": 0.0798,
+          "post_mean": 0.0407,
+          "post_p99": 0.0844
+        },
+        "B02": {
+          "pre_mean": 0.0349,
+          "pre_p99": 0.1183,
+          "post_mean": 0.0485,
+          "post_p99": 0.1209
+        },
+        "B03": {
+          "pre_mean": 0.0679,
+          "pre_p99": 0.1634,
+          "post_mean": 0.069,
+          "post_p99": 0.1622
+        },
+        "B04": {
+          "pre_mean": 0.0686,
+          "pre_p99": 0.1971,
+          "post_mean": 0.0818,
+          "post_p99": 0.2026
+        },
+        "B05": {
+          "pre_mean": 0.1191,
+          "pre_p99": 0.2238,
+          "post_mean": 0.1111,
+          "post_p99": 0.2268
+        },
+        "B06": {
+          "pre_mean": 0.2187,
+          "pre_p99": 0.3127,
+          "post_mean": 0.1486,
+          "post_p99": 0.2829
+        },
+        "B07": {
+          "pre_mean": 0.2509,
+          "pre_p99": 0.3621,
+          "post_mean": 0.1652,
+          "post_p99": 0.3177
+        },
+        "B08": {
+          "pre_mean": 0.2555,
+          "pre_p99": 0.375,
+          "post_mean": 0.1701,
+          "post_p99": 0.333
+        },
+        "B09": {
+          "pre_mean": 0.2687,
+          "pre_p99": 0.3658,
+          "post_mean": 0.1784,
+          "post_p99": 0.325
+        },
+        "B11": {
+          "pre_mean": 0.1971,
+          "pre_p99": 0.347,
+          "post_mean": 0.2115,
+          "post_p99": 0.3608
+        },
+        "B12": {
+          "pre_mean": 0.1226,
+          "pre_p99": 0.2759,
+          "post_mean": 0.1898,
+          "post_p99": 0.3215
+        },
+        "B8A": {
+          "pre_mean": 0.2725,
+          "pre_p99": 0.3881,
+          "post_mean": 0.181,
+          "post_p99": 0.3432
+        }
+      },
+      "valid_fraction": 0.95956,
+      "invalid_tiles": 109
+    },
+    {
+      "event": "event_C_Eltarf_2022",
+      "checks": {
+        "tile_shape": "(462, 12, 64, 64) X_pre (462, 12, 64, 64) mask (462, 64, 64)",
+        "bands_match_meta": true,
+        "dtypes": "X uint16, X_pre uint16, mask uint8, dnbr float16",
+        "mask_values": [
+          0,
+          1,
+          255
+        ],
+        "full_scene_shape": "1406x1413",
+        "origins_on_grid": true,
+        "origins_inside_scene": true,
+        "n_tiles_matches_meta": true,
+        "dnbr_tile_vs_full_maxdiff_p95": 1.19108,
+        "post_tile_vs_full_maxdiff_p95": 0.41691,
+        "georef": "EPSG:32632 @ 10 m, transform [10.0, 0.0, 431720.0, 0.0, -10.0, 4074290.0]"
+      },
+      "band_summary": {
+        "B01": {
+          "pre_mean": 0.0545,
+          "pre_p99": 0.1461,
+          "post_mean": 0.0392,
+          "post_p99": 0.1199
+        },
+        "B02": {
+          "pre_mean": 0.0684,
+          "pre_p99": 0.1994,
+          "post_mean": 0.0553,
+          "post_p99": 0.1742
+        },
+        "B03": {
+          "pre_mean": 0.1004,
+          "pre_p99": 0.2559,
+          "post_mean": 0.0862,
+          "post_p99": 0.2294
+        },
+        "B04": {
+          "pre_mean": 0.1185,
+          "pre_p99": 0.329,
+          "post_mean": 0.1108,
+          "post_p99": 0.2967
+        },
+        "B05": {
+          "pre_mean": 0.1726,
+          "pre_p99": 0.366,
+          "post_mean": 0.1554,
+          "post_p99": 0.3276
+        },
+        "B06": {
+          "pre_mean": 0.2492,
+          "pre_p99": 0.3787,
+          "post_mean": 0.205,
+          "post_p99": 0.3364
+        },
+        "B07": {
+          "pre_mean": 0.2823,
+          "pre_p99": 0.406,
+          "post_mean": 0.2297,
+          "post_p99": 0.3561
+        },
+        "B08": {
+          "pre_mean": 0.2882,
+          "pre_p99": 0.4114,
+          "post_mean": 0.2345,
+          "post_p99": 0.362
+        },
+        "B09": {
+          "pre_mean": 0.3104,
+          "pre_p99": 0.4131,
+          "post_mean": 0.2549,
+          "post_p99": 0.3643
+        },
+        "B11": {
+          "pre_mean": 0.3042,
+          "pre_p99": 0.5218,
+          "post_mean": 0.2834,
+          "post_p99": 0.476
+        },
+        "B12": {
+          "pre_mean": 0.2055,
+          "pre_p99": 0.4409,
+          "post_mean": 0.2077,
+          "post_p99": 0.4093
+        },
+        "B8A": {
+          "pre_mean": 0.313,
+          "pre_p99": 0.4322,
+          "post_mean": 0.2578,
+          "post_p99": 0.3809
+        }
+      },
+      "valid_fraction": 0.99839,
+      "invalid_tiles": 5
+    },
+    {
+      "event": "event_D_jijel_2026",
+      "checks": {
+        "tile_shape": "(484, 12, 64, 64) X_pre (484, 12, 64, 64) mask (484, 64, 64)",
+        "bands_match_meta": true,
+        "dtypes": "X uint16, X_pre uint16, mask uint8, dnbr float16",
+        "mask_values": [
+          0,
+          1,
+          255
+        ],
+        "full_scene_shape": "1436x1441",
+        "origins_on_grid": true,
+        "origins_inside_scene": true,
+        "n_tiles_matches_meta": true,
+        "dnbr_tile_vs_full_maxdiff_p95": 1.20403,
+        "post_tile_vs_full_maxdiff_p95": 0.49029,
+        "georef": "EPSG:32631 @ 10 m, transform [10.0, 0.0, 729110.0, 0.0, -10.0, 4061490.0]"
+      },
+      "band_summary": {
+        "B01": {
+          "pre_mean": 0.0428,
+          "pre_p99": 0.1001,
+          "post_mean": 0.0393,
+          "post_p99": 0.0925
+        },
+        "B02": {
+          "pre_mean": 0.0573,
+          "pre_p99": 0.1527,
+          "post_mean": 0.0495,
+          "post_p99": 0.1376
+        },
+        "B03": {
+          "pre_mean": 0.0919,
+          "pre_p99": 0.2056,
+          "post_mean": 0.0772,
+          "post_p99": 0.1852
+        },
+        "B04": {
+          "pre_mean": 0.1008,
+          "pre_p99": 0.2567,
+          "post_mean": 0.0871,
+          "post_p99": 0.22
+        },
+        "B05": {
+          "pre_mean": 0.1579,
+          "pre_p99": 0.2908,
+          "post_mean": 0.1328,
+          "post_p99": 0.2492
+        },
+        "B06": {
+          "pre_mean": 0.2606,
+          "pre_p99": 0.3926,
+          "post_mean": 0.2039,
+          "post_p99": 0.3472
+        },
+        "B07": {
+          "pre_mean": 0.2985,
+          "pre_p99": 0.4651,
+          "post_mean": 0.2296,
+          "post_p99": 0.4077
+        },
+        "B08": {
+          "pre_mean": 0.3106,
+          "pre_p99": 0.4959,
+          "post_mean": 0.2389,
+          "post_p99": 0.4402
+        },
+        "B09": {
+          "pre_mean": 0.3265,
+          "pre_p99": 0.4728,
+          "post_mean": 0.2528,
+          "post_p99": 0.4151
+        },
+        "B11": {
+          "pre_mean": 0.2648,
+          "pre_p99": 0.469,
+          "post_mean": 0.2397,
+          "post_p99": 0.4255
+        },
+        "B12": {
+          "pre_mean": 0.1626,
+          "pre_p99": 0.336,
+          "post_mean": 0.1659,
+          "post_p99": 0.3264
+        },
+        "B8A": {
+          "pre_mean": 0.3288,
+          "pre_p99": 0.504,
+          "post_mean": 0.2553,
+          "post_p99": 0.4478
+        }
+      },
+      "valid_fraction": 0.99984,
+      "invalid_tiles": 0
+    }
+  ],
+  "notes": [
+    "Reflectance scale x10000 confirmed against the export code (fetch_composite: /10000, saved back *10000).",
+    "All bands already resampled to the 10 m grid at export (stackstac, resolution=10); SCL-based cloud masking was applied at export; residual invalid pixels carry DN 0 and are flagged by the valid mask.",
+    "dNBR recomputed from the delivered tiles with NBR = (B08 - B12) / (B08 + B12), dNBR = NBR_pre - NBR_post."
+  ]
+}

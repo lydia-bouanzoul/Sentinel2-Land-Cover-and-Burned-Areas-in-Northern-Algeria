@@ -1,0 +1,83 @@
+{
+  "feature_names": [
+    "post_B01",
+    "post_B02",
+    "post_B03",
+    "post_B04",
+    "post_B05",
+    "post_B06",
+    "post_B07",
+    "post_B08",
+    "post_B09",
+    "post_B11",
+    "post_B12",
+    "post_B8A",
+    "post_NDVI",
+    "post_NDWI",
+    "post_NBR",
+    "post_NDBI"
+  ],
+  "indices": {
+    "NDVI": "(7-3)/( 7+3)",
+    "NDWI": "(2-7)/( 2+7)",
+    "NBR": "(7-10)/( 7+10)",
+    "NDBI": "(9-7)/( 9+7)"
+  },
+  "n_bands": 12,
+  "input": "post-fire tiles only (circularity rule)",
+  "seed": 0,
+  "n_per_class": 100000,
+  "grid": [
+    {
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "val_iou@0.5": 0.8546,
+      "fit_seconds": 71.5
+    },
+    {
+      "max_features": "sqrt",
+      "min_samples_leaf": 5,
+      "val_iou@0.5": 0.8572,
+      "fit_seconds": 68.9
+    },
+    {
+      "max_features": "0.3",
+      "min_samples_leaf": 1,
+      "val_iou@0.5": 0.8546,
+      "fit_seconds": 71.7
+    },
+    {
+      "max_features": "0.3",
+      "min_samples_leaf": 5,
+      "val_iou@0.5": 0.8572,
+      "fit_seconds": 67.8
+    }
+  ],
+  "notes": [],
+  "train_sample": {
+    "n": 200000,
+    "burned": 100000,
+    "events": [
+      "event_A_Tizi_Ouzou_2021",
+      "event_B_Bejaia_2023"
+    ],
+    "seconds": 1.4
+  },
+  "chosen": {
+    "max_features": "sqrt",
+    "min_samples_leaf": 5,
+    "val_iou@0.5": 0.8572
+  },
+  "logged_parameters": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 5,
+    "class_weight": null,
+    "criterion": "gini",
+    "imbalance_handling": "balanced pixel sampling (100k per class), no class weights",
+    "random_state": 0
+  },
+  "fit_final_seconds": 192.1,
+  "n_trees_final": 300
+}

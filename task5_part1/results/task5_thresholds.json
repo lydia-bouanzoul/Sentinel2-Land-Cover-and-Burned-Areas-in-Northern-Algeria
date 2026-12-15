@@ -1,0 +1,9 @@
+{
+  "dnbr": {},
+  "pixel_rf": {
+    "event_C_Eltarf_2022": {
+      "threshold": 0.55,
+      "val_iou": 0.8592
+    }
+  }
+}

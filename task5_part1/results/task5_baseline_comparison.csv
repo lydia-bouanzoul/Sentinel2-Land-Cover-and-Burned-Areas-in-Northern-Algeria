@@ -1,0 +1,9 @@
+method,method_id,split,event,event_short,threshold,iou,dice,precision,recall,iou_ci,burned_px_gt,n_tiles
+dNBR >= 0.27 (pre+post),dnbr,train,event_A_Tizi_Ouzou_2021,A Tizi Ouzou 21,0.27000001072883606,0.9589,0.979,0.9765,0.9815,"[0.956, 0.962]",1115815,484
+dNBR >= 0.27 (pre+post),dnbr,train,event_B_Bejaia_2023,B Bejaia 23,0.27000001072883606,0.9822,0.991,0.9936,0.9884,"[0.980, 0.985]",916807,484
+dNBR >= 0.27 (pre+post),dnbr,val,event_C_Eltarf_2022,C El Tarf 22,0.27000001072883606,0.9726,0.9861,0.9808,0.9914,"[0.967, 0.977]",280702,462
+dNBR >= 0.27 (pre+post),dnbr,test,event_D_jijel_2026,D Jijel 26 (test),0.27000001072883606,0.9638,0.9815,0.9801,0.983,"[0.958, 0.969]",355233,484
+Pixel RF (post only),pixel_rf,train,event_A_Tizi_Ouzou_2021,A Tizi Ouzou 21,0.55,0.8829,0.9378,0.9511,0.925,"[0.873, 0.892]",1115815,484
+Pixel RF (post only),pixel_rf,train,event_B_Bejaia_2023,B Bejaia 23,0.55,0.9583,0.9787,0.9872,0.9703,"[0.952, 0.964]",916807,484
+Pixel RF (post only),pixel_rf,val,event_C_Eltarf_2022,C El Tarf 22,0.55,0.8592,0.9243,0.9429,0.9064,"[0.831, 0.883]",280702,462
+Pixel RF (post only),pixel_rf,test,event_D_jijel_2026,D Jijel 26 (test),0.55,0.8003,0.8891,0.9589,0.8288,"[0.767, 0.828]",355233,484

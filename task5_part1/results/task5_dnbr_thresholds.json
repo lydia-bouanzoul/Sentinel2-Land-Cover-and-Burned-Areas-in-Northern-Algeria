@@ -1,0 +1,44 @@
+{
+  "primary_threshold": 0.27,
+  "method": "dNBR >= 0.27 on seasonal-offset-corrected dNBR (Key & Benson 2006)",
+  "nbr_formula": "NBR = (B08 - B12)/(B08 + B12); dNBR = NBR_pre - NBR_post",
+  "offset_rule": "median of valid pixels > 300 m from any 0.27 candidate (min 1000 px)",
+  "note": "dNBR output is a binary rule at the pre-registered threshold; sensitivity variants below are reported per event but were never selected on test labels.",
+  "events": {
+    "event_A_Tizi_Ouzou_2021": {
+      "dnbr_offset_meta": 0.0191,
+      "dnbr_offset_recomputed": 0.019348889589309692,
+      "primary_binary_px": 1121495,
+      "predicted_unburned_px": 860969,
+      "otsu_threshold_labelfree": 0.3945,
+      "otsu_iou": 0.8251
+    },
+    "event_B_Bejaia_2023": {
+      "dnbr_offset_meta": 0.0548,
+      "dnbr_offset_recomputed": 0.05529053509235382,
+      "primary_binary_px": 21354689,
+      "predicted_unburned_px": 989939,
+      "otsu_threshold_labelfree": 0.3945,
+      "otsu_iou": 0.9225
+    },
+    "event_C_Eltarf_2022": {
+      "dnbr_offset_meta": 0.0169,
+      "dnbr_offset_recomputed": 0.01582348346710205,
+      "primary_binary_px": 1060665,
+      "predicted_unburned_px": 1605117,
+      "otsu_threshold_labelfree": 0.3555,
+      "otsu_iou": 0.9153,
+      "val_tuned_threshold": 0.3,
+      "val_tuned_val_iou": 0.9611,
+      "caveat": "labels are dNBR-derived, so this variant leans circular (documented)"
+    },
+    "event_D_jijel_2026": {
+      "dnbr_offset_meta": 0.0164,
+      "dnbr_offset_recomputed": 0.015996992588043213,
+      "primary_binary_px": 438899,
+      "predicted_unburned_px": 1625861,
+      "otsu_threshold_labelfree": 0.3477,
+      "otsu_iou": 0.894
+    }
+  }
+}

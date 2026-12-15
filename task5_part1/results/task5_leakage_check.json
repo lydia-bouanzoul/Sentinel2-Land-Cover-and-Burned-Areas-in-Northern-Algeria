@@ -1,0 +1,26 @@
+{
+  "events_per_split": {
+    "train": [
+      "event_A_Tizi_Ouzou_2021",
+      "event_B_Bejaia_2023"
+    ],
+    "val": [
+      "event_C_Eltarf_2022"
+    ],
+    "test": [
+      "event_D_jijel_2026"
+    ]
+  },
+  "every_event_in_exactly_one_split": true,
+  "unique_tile_ids": true,
+  "overlapping_tiles_within_event": 0,
+  "rows_total": 1914,
+  "rows_per_split": {
+    "train": 968,
+    "val": 462,
+    "test": 484
+  },
+  "manifest_sha256": "a0b057879b0dc25292031a36e63eda9e35ea6c750cccc31956ae888d948f7a47",
+  "split_source": "repo_files/splits/events_split.json (frozen on the Drive)",
+  "PASS": true
+}

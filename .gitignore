@@ -42,3 +42,11 @@ credentials*.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Task 5 Part 1 demo inputs are tracked; full datasets and generated artifacts stay out of git.
+!task5_part1/app_samples/*.npz
+!task5_part1/data/processed/valid_masks.npz
+task5_part1/models/
+task5_part1/results/preds_dnbr/
+task5_part1/results/preds_pixel_rf/
+task5_part1/results/dnbr_maps/
