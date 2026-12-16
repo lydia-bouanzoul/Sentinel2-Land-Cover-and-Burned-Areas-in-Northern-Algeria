@@ -70,8 +70,7 @@ notebooks/                         one notebook per task, with outputs (run in G
   Task1_complete.ipynb                 Task 1: fire events, unlabelled Algerian patches, Algerian test set
   Task2_classical_baseline.ipynb       Task 2: 106 descriptors, SVM, Random Forest, pixel Random Forest
   Task3_SSL_representations.ipynb      Task 3: SimCLR runs A and B, autoencoder, ImageNet, SSL4EO-S12
-  Task4_Ensemble_Methods.ipynb         Task 4: bagging, XGBoost, averaging, stacking (first version)
-  Task4_v2_fix_and_rerun.ipynb         Task 4: XGBoost leak fixed (fixed 400 trees) and re-run
+  Task4_v2_fix_and_rerun.ipynb         Task 4: bagging, XGBoost (fixed 400 trees), averaging, stacking
   Task5_Student2_UNet.ipynb            Task 5: U-Net, 27 runs (3 starts x 3 seeds x 3 data fractions)
   Task6_evaluation.ipynb               Task 6: final tables, significance tests, domain gap
 src/
@@ -107,8 +106,8 @@ configs/                     training settings (task5_unet.json)
 results/
   results.csv                every run: task, method, budget, seed, metric, value
   task2_* ... task5_*        per-task tables and logs (task5_runs/: the 27 U-Net runs)
-  final_*                    Task 6 final tables (A, B, C, significance, domain gap, key numbers)
-figures/                     figures of every task, including the final evaluation
+  final6/                    Task 6 final tables (A, B, C, significance, U-Net vs RF, domain gap, key numbers)
+figures/                     figures of every task (finals6/: the final evaluation)
 task5_part1/                 Task 5 part 1: baselines, results, report, demo app and its sample tiles
   results/unet_runs/         9 retrained U-Net runs (checkpoints + Jijel predictions) used by Task 6
 tests/                       pytest on small synthetic data, no Drive needed
@@ -124,7 +123,7 @@ the frozen splits and the outputs of the tasks before it.
 2. **Tasks 2, 3, 4 and 5** train the models; each writes its predictions to the Drive and its scores to
    `results/`.
 3. **Task 6** (`Task6_evaluation.ipynb`, Runtime then Run all) reads every prediction file and rebuilds
-   all the final tables and tests in `results/final_*`.
+   all the final tables and tests in `results/final6/`.
 
 Install and test locally:
 
