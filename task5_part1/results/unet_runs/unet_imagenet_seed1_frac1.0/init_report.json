@@ -1,0 +1,12 @@
+{
+  "source": "torchvision resnet18 IMAGENET1K_V1",
+  "copied": 119,
+  "adapted": [
+    "conv1.weight"
+  ],
+  "skipped": [
+    "fc.weight",
+    "fc.bias"
+  ],
+  "model": "unet_imagenet"
+}

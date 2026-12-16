@@ -1,0 +1,24 @@
+{
+  "model": "unet_scratch",
+  "seed": 0,
+  "train_fraction": 1.0,
+  "best_epoch": 22,
+  "best_val": {
+    "iou": 0.9059165989253586,
+    "dice": 0.9506361395206433,
+    "precision": 0.944543111057968,
+    "recall": 0.9568082877927482,
+    "burned_px": 280702,
+    "epoch": 22
+  },
+  "epochs_run": 32,
+  "threshold": 0.6,
+  "val_at_threshold": {
+    "iou": 0.9075843835495092,
+    "dice": 0.951553589320893,
+    "precision": 0.9541216712333673,
+    "recall": 0.9489992946256172,
+    "burned_px": 280702
+  },
+  "out_dir": "task5_part1/results/unet_runs/unet_scratch_seed0_frac1.0"
+}

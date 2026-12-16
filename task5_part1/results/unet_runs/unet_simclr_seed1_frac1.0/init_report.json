@@ -1,0 +1,8 @@
+{
+  "source": "task5_part1/models/simclr_B_encoder_12bands.pt",
+  "copied": 120,
+  "adapted": [],
+  "skipped": [],
+  "model": "unet_simclr",
+  "source_sha256": "1ed7e970b30b350d4a6c7ab6b40ecec27601adc0f91e226f78b86298e23e957a"
+}

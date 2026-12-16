@@ -1,0 +1,4 @@
+{
+  "source": "random (PyTorch default init of src.resnet18_ms.ResNet18)",
+  "model": "unet_scratch"
+}

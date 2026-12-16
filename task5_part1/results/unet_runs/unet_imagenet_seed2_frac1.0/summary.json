@@ -1,0 +1,24 @@
+{
+  "model": "unet_imagenet",
+  "seed": 2,
+  "train_fraction": 1.0,
+  "best_epoch": 3,
+  "best_val": {
+    "iou": 0.8985981213195591,
+    "dice": 0.9465911834938693,
+    "precision": 0.9505681430362513,
+    "recall": 0.9426473626835576,
+    "burned_px": 280702,
+    "epoch": 3
+  },
+  "epochs_run": 13,
+  "threshold": 0.5,
+  "val_at_threshold": {
+    "iou": 0.8985913292716887,
+    "dice": 0.9465874150140503,
+    "precision": 0.9505677878725827,
+    "recall": 0.942640237689792,
+    "burned_px": 280702
+  },
+  "out_dir": "task5_part1/results/unet_runs/unet_imagenet_seed2_frac1.0"
+}

@@ -34,7 +34,9 @@ or 1.0) with
 | `best.pt` | checkpoint (gitignored) |
 | `pred_event_D_jijel_2026.npz` | test predictions (gitignored), see [Inference](#inference-api-b8) |
 
-Copies in the repository (small files only; checkpoints and prediction files stay on Drive):
+The historical 27-run Drive folders above remain outside Git. A separate curated set of nine fresh full-data retrains, including checkpoints and Jijel predictions, is published in `task5_part1/results/unet_runs/`; the source event arrays remain in team Drive storage. See that directory's README for provenance and the distinction from historical result tables.
+
+Copies in the repository (small historical summaries only; other historical checkpoints and predictions stay on Drive):
 
 | File | Content |
 | --- | --- |

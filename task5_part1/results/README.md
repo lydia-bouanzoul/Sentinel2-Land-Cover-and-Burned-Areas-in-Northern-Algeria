@@ -12,3 +12,7 @@ adding those outputs back. Keep synthetic fixture outputs separate and explicitl
 
 The dNBR-derived reference masks are provisional; dNBR scores are not an independent accuracy
 assessment.
+
+## Final retrained U-Net run package
+
+`unet_runs/` contains nine fresh checkpoints, run metadata, and full Jijel event D predictions from the current `new-appv4` project changes. It is a curated run-results package and is separate from the historical Task 5 metrics above. The source satellite arrays remain in the team's Drive storage; the included predictions were generated from the supplied real event data. See `unet_runs/README.md` for provenance, file contents, verification, and limitations.
