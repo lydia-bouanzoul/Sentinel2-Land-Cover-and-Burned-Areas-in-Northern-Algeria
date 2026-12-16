@@ -1,0 +1,26 @@
+class,feature,EuroSAT median,Algeria median,Algeria / EuroSAT
+Forest,glcm_B08_contrast_d1,3.361,1.029,0.306
+Forest,glcm_B04_contrast_d1,0.316,3.218,10.179
+Forest,glcm_B08_homogeneity_d1,0.514,0.704,1.371
+Forest,std_B08,414.424,286.604,0.692
+Forest,NDVI_mean,0.723,0.338,0.467
+Crops,glcm_B08_contrast_d1,1.436,0.901,0.627
+Crops,glcm_B04_contrast_d1,3.738,1.341,0.359
+Crops,glcm_B08_homogeneity_d1,0.727,0.739,1.016
+Crops,std_B08,443.586,333.312,0.751
+Crops,NDVI_mean,0.348,0.199,0.573
+Grass,glcm_B08_contrast_d1,2.097,0.789,0.377
+Grass,glcm_B04_contrast_d1,1.436,2.228,1.551
+Grass,glcm_B08_homogeneity_d1,0.638,0.732,1.148
+Grass,std_B08,462.319,319.396,0.691
+Grass,NDVI_mean,0.515,0.207,0.401
+BuiltUp,glcm_B08_contrast_d1,6.24,3.919,0.628
+BuiltUp,glcm_B04_contrast_d1,9.247,12.612,1.364
+BuiltUp,glcm_B08_homogeneity_d1,0.451,0.484,1.074
+BuiltUp,std_B08,590.926,391.282,0.662
+BuiltUp,NDVI_mean,0.329,0.11,0.333
+Water,glcm_B08_contrast_d1,1.087,0.089,0.082
+Water,glcm_B04_contrast_d1,0.366,0.262,0.716
+Water,glcm_B08_homogeneity_d1,0.892,0.955,1.071
+Water,std_B08,509.91,25.18,0.049
+Water,NDVI_mean,-0.086,-0.14,1.633

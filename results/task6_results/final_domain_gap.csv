@@ -1,0 +1,8 @@
+feature space,domain accuracy,± (5 folds),Algeria macro-F1 (100%)
+Autoencoder,0.833,0.034,0.408
+ImageNet ResNet-50 (RGB),0.91,0.034,0.518
+SimCLR A (EuroSAT),0.939,0.017,0.527
+ImageNet ResNet-50 (13 bands),0.944,0.024,0.553
+SimCLR B (EuroSAT + Algeria),0.947,0.017,0.552
+Hand-made features,0.996,0.006,0.527
+SSL4EO-S12 (published),0.996,0.006,0.486

@@ -1,0 +1,43 @@
+task,method,key,budget,EuroSAT (5 classes),Algeria macro-F1,Algeria 95% CI,Algeria accuracy,gap,Other AUROC,seeds
+T2,"SVM, hand-made features",svm,0.01,0.896,0.466,0.413–0.510,0.418,0.43,0.637,3
+T2,"SVM, hand-made features",svm,0.1,0.952,0.493,0.447–0.535,0.429,0.459,0.691,3
+T2,"SVM, hand-made features",svm,1.0,0.977,0.527,0.487–0.570,0.459,0.45,0.436,3
+T2,"Random Forest, hand-made features",rf,0.01,0.881,0.495,0.453–0.531,0.448,0.386,0.804,3
+T2,"Random Forest, hand-made features",rf,0.1,0.935,0.511,0.474–0.543,0.45,0.425,0.659,3
+T2,"Random Forest, hand-made features",rf,1.0,0.961,0.521,0.484–0.553,0.456,0.44,0.612,3
+T3,"Autoencoder, linear probe",autoencoder_linear,0.01,0.704,0.398,0.346–0.449,0.388,0.306,0.384,3
+T3,"Autoencoder, linear probe",autoencoder_linear,0.1,0.787,0.429,0.379–0.474,0.404,0.358,0.512,3
+T3,"Autoencoder, linear probe",autoencoder_linear,1.0,0.868,0.408,0.359–0.455,0.378,0.46,0.453,3
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,0.01,0.886,0.503,0.438–0.555,0.432,0.383,0.441,3
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,0.1,0.95,0.501,0.442–0.550,0.429,0.448,0.49,3
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,1.0,0.969,0.518,0.465–0.565,0.44,0.451,0.579,3
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,0.01,0.858,0.548,0.486–0.603,0.507,0.31,0.464,3
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,0.1,0.921,0.524,0.467–0.576,0.47,0.397,0.545,3
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,1.0,0.944,0.553,0.494–0.601,0.498,0.391,0.568,3
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,0.01,0.942,0.531,0.487–0.568,0.478,0.411,0.742,3
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,0.1,0.974,0.528,0.489–0.561,0.472,0.446,0.774,3
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,1.0,0.983,0.527,0.490–0.561,0.469,0.456,0.746,3
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,0.01,0.914,0.518,0.473–0.558,0.478,0.397,0.825,3
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,0.1,0.964,0.538,0.499–0.574,0.486,0.426,0.68,3
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,1.0,0.975,0.552,0.511–0.592,0.502,0.423,0.64,3
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,0.01,0.968,0.473,0.435–0.508,0.431,0.495,0.389,3
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,0.1,0.988,0.457,0.423–0.489,0.419,0.53,0.573,3
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,1.0,0.992,0.486,0.440–0.524,0.45,0.506,0.646,3
+T3,"ResNet-18 from scratch, fine-tuned",scratch_finetune,0.01,0.846,0.413,0.366–0.454,0.404,0.433,0.263,3
+T3,"ResNet-18 from scratch, fine-tuned",scratch_finetune,0.1,0.966,0.459,0.411–0.503,0.416,0.507,0.534,3
+T3,"SimCLR A, fine-tuned",simclr_A_finetune,0.01,0.942,0.523,0.474–0.563,0.48,0.419,0.572,3
+T3,"SimCLR A, fine-tuned",simclr_A_finetune,0.1,0.98,0.544,0.507–0.575,0.486,0.436,0.619,3
+T3,"SimCLR B, fine-tuned",simclr_B_finetune,0.01,0.919,0.498,0.448–0.541,0.458,0.421,0.674,3
+T3,"SimCLR B, fine-tuned",simclr_B_finetune,0.1,0.974,0.537,0.500–0.569,0.478,0.438,0.645,3
+T4,"Bagging of trees, hand-made features",bagging,0.01,0.87,0.511,0.468–0.549,0.463,0.359,0.8,3
+T4,"Bagging of trees, hand-made features",bagging,0.1,0.927,0.499,0.450–0.542,0.435,0.427,0.79,3
+T4,"XGBoost, hand-made features",xgb_classical,0.01,0.883,0.488,0.437–0.528,0.451,0.395,0.709,3
+T4,"XGBoost, hand-made features",xgb_classical,0.1,0.949,0.523,0.479–0.558,0.466,0.426,0.677,3
+T4,"XGBoost, SimCLR A features",xgb_ssl,0.01,0.92,0.502,0.455–0.544,0.461,0.418,0.743,3
+T4,"XGBoost, SimCLR A features",xgb_ssl,0.1,0.971,0.517,0.479–0.551,0.461,0.454,0.758,3
+T4,"XGBoost, both feature sets",xgb_both,0.01,0.928,0.506,0.458–0.546,0.463,0.423,0.778,3
+T4,"XGBoost, both feature sets",xgb_both,0.1,0.972,0.532,0.492–0.565,0.48,0.439,0.798,3
+T4,Stacking (out-of-fold),stack,0.01,0.927,0.487,0.442–0.525,0.443,0.44,0.595,3
+T4,Stacking (out-of-fold),stack,0.1,0.97,0.51,0.471–0.542,0.458,0.46,0.675,3
+T4,"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.01,0.945,0.527,0.483–0.562,0.472,0.419,0.801,3
+T4,"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.1,0.976,0.532,0.495–0.563,0.472,0.444,0.722,3
