@@ -1,0 +1,13 @@
+change,effect (points of macro-F1 or IoU)
+"Algerian patches added to SSL pretraining (B vs A), EuroSAT test, 1%",-2.9
+"Algerian patches added to SSL pretraining (B vs A), Algeria, 100%",2.5
+"13 bands instead of RGB (ImageNet ResNet-50), EuroSAT test, 100%",-2.7
+"Fine-tuning instead of linear probe (SimCLR A), 1%",-0.9
+"Fine-tuning instead of linear probe (SimCLR A), 10%",0.8
+"SimCLR pretraining vs random start (fine-tuned), 1%",15.0
+"Averaging 4 models vs best single model (SimCLR A probe), 1%",0.6
+"Stacking (out-of-fold) vs averaging, 1%",-3.0
+"SSL features vs hand-made features in XGBoost, 1%",5.8
+"U-Net SimCLR start vs random start, Jijel IoU, 25% of tiles",-2.2
+"U-Net SimCLR start vs random start, Jijel IoU, 100% of tiles",-0.1
+"U-Net (best start, ImageNet) vs pixel RF, Jijel IoU",4.5

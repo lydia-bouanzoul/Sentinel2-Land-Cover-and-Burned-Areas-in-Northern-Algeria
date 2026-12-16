@@ -1,0 +1,100 @@
+{
+  "eurosat_best_1pct": {
+    "method": "SSL4EO-S12 (published), linear probe",
+    "macro_f1": 0.94
+  },
+  "eurosat_best_100pct": {
+    "method": "SSL4EO-S12 (published), linear probe",
+    "macro_f1": 0.982
+  },
+  "classical_best_1pct": 0.832,
+  "simclr_A_1pct": 0.912,
+  "algeria_best_100pct": {
+    "method": "ImageNet ResNet-50 (13 bands), linear probe",
+    "Algeria macro-F1": 0.553,
+    "gap": 0.391
+  },
+  "n_significant_eurosat": 22,
+  "n_tested_eurosat": 22,
+  "domain_gap": {
+    "Autoencoder": 0.833,
+    "ImageNet ResNet-50 (RGB)": 0.91,
+    "SimCLR A (EuroSAT)": 0.939,
+    "ImageNet ResNet-50 (13 bands)": 0.944,
+    "SimCLR B (EuroSAT + Algeria)": 0.947,
+    "Hand-made features": 0.996,
+    "SSL4EO-S12 (published)": 0.996
+  },
+  "jijel": [
+    {
+      "method": "Pixel Random Forest (Task 2)",
+      "IoU": 0.8056,
+      "95% CI (tiles)": "0.773\u20130.834"
+    },
+    {
+      "method": "dNBR \u2265 0.27 (reference, uses pre-fire)",
+      "IoU": 0.964,
+      "95% CI (tiles)": "0.958\u20130.969"
+    },
+    {
+      "method": "unet_imagenet_seed0_frac1.0",
+      "IoU": 0.8484,
+      "95% CI (tiles)": "0.819\u20130.873"
+    },
+    {
+      "method": "unet_imagenet_seed1_frac1.0",
+      "IoU": 0.8499,
+      "95% CI (tiles)": "0.818\u20130.875"
+    },
+    {
+      "method": "unet_imagenet_seed2_frac1.0",
+      "IoU": 0.852,
+      "95% CI (tiles)": "0.822\u20130.877"
+    },
+    {
+      "method": "unet_scratch_seed0_frac1.0",
+      "IoU": 0.8406,
+      "95% CI (tiles)": "0.808\u20130.868"
+    },
+    {
+      "method": "unet_scratch_seed1_frac1.0",
+      "IoU": 0.8266,
+      "95% CI (tiles)": "0.793\u20130.855"
+    },
+    {
+      "method": "unet_scratch_seed2_frac1.0",
+      "IoU": 0.8382,
+      "95% CI (tiles)": "0.806\u20130.864"
+    },
+    {
+      "method": "unet_simclr_seed0_frac1.0",
+      "IoU": 0.8598,
+      "95% CI (tiles)": "0.829\u20130.884"
+    },
+    {
+      "method": "unet_simclr_seed1_frac1.0",
+      "IoU": 0.8391,
+      "95% CI (tiles)": "0.807\u20130.866"
+    },
+    {
+      "method": "unet_simclr_seed2_frac1.0",
+      "IoU": 0.8315,
+      "95% CI (tiles)": "0.799\u20130.859"
+    },
+    {
+      "method": "U-Net, ImageNet start \u2014 3 seeds (Task 5 log)",
+      "IoU": 0.8509,
+      "95% CI (tiles)": "seed spread \u00b1 0.009"
+    },
+    {
+      "method": "U-Net, random start \u2014 3 seeds (Task 5 log)",
+      "IoU": 0.839,
+      "95% CI (tiles)": "seed spread \u00b1 0.005"
+    },
+    {
+      "method": "U-Net, SimCLR start (Task 3) \u2014 3 seeds (Task 5 log)",
+      "IoU": 0.8376,
+      "95% CI (tiles)": "seed spread \u00b1 0.018"
+    }
+  ]
+}

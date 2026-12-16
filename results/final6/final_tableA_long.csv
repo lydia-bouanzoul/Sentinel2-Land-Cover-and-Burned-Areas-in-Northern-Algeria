@@ -1,0 +1,43 @@
+task,method,key,budget,macro_f1,std,accuracy,seeds,source,check_vs_task_log
+T2,"SVM, hand-made features",svm,0.01,0.8205781523553175,0.019052540131327945,0.8374691358024692,3,predictions,0.0
+T2,"SVM, hand-made features",svm,0.1,0.9218202481604099,0.00023688914730404475,0.9260493827160493,3,predictions,-0.0
+T2,"SVM, hand-made features",svm,1.0,0.9603483196507442,1.1102230246251565e-16,0.9625925925925926,3,predictions,0.0
+T2,"Random Forest, hand-made features",rf,0.01,0.8323577294699188,0.002893179752983026,0.8431481481481482,3,predictions,0.0
+T2,"Random Forest, hand-made features",rf,0.1,0.9007429424015823,0.0010526307081545167,0.9066666666666666,3,predictions,-0.0
+T2,"Random Forest, hand-made features",rf,1.0,0.9344946079748279,0.0010585086936781944,0.9388888888888888,3,predictions,-0.0
+T3,"Autoencoder, linear probe",autoencoder_linear,0.01,0.5355693553398321,0.015950951621647547,0.5548765432098766,3,predictions,0.0
+T3,"Autoencoder, linear probe",autoencoder_linear,0.1,0.6757409997832257,0.005937656703086968,0.6841975308641975,3,predictions,0.0
+T3,"Autoencoder, linear probe",autoencoder_linear,1.0,0.7978670689753637,0.0,0.8012962962962963,3,predictions,-0.0
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,0.01,0.8513197180215849,0.003967916914087773,0.8567283950617285,3,predictions,0.0
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,0.1,0.9328549128470418,0.0011059159592877147,0.9349999999999999,3,predictions,0.0
+T3,"ImageNet ResNet-50 (RGB), linear probe",imagenet_rgb_linear,1.0,0.9567739629018602,0.0,0.9585185185185185,3,predictions,-0.0
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,0.01,0.824471948556445,0.004619662011188132,0.8282098765432099,3,predictions,-0.0
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,0.1,0.9014899326156692,0.0036339588222230614,0.9025925925925926,3,predictions,-0.0
+T3,"ImageNet ResNet-50 (13 bands), linear probe",imagenet13_linear,1.0,0.9298112131534578,0.0,0.9307407407407408,3,predictions,0.0
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,0.01,0.9117844978999488,0.00959470522012311,0.914320987654321,3,predictions,-0.0
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,0.1,0.9520199913046348,0.0017012430376112692,0.9540123456790123,3,predictions,-0.0
+T3,"SimCLR A (EuroSAT), linear probe",simclr_A_linear,1.0,0.9672489697930574,0.0,0.9687037037037037,3,predictions,0.0
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,0.01,0.8824224711021936,0.002016693785821135,0.8887037037037037,3,predictions,0.0
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,0.1,0.9356807316409572,0.0021146484064892357,0.9385185185185185,3,predictions,0.0
+T3,"SimCLR B (EuroSAT + Algeria), linear probe",simclr_B_linear,1.0,0.953774505978726,1.1102230246251565e-16,0.9557407407407408,3,predictions,-0.0
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,0.01,0.9402098326214644,0.004784377262215102,0.9426543209876543,3,predictions,0.0
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,0.1,0.9694043636500203,0.0007031944686326216,0.9709876543209877,3,predictions,0.0
+T3,"SSL4EO-S12 (published), linear probe",ssl4eo_linear,1.0,0.982256863486605,0.0,0.9833333333333333,3,predictions,-0.0
+T3,"ResNet-18 from scratch, fine-tuned",scratch_finetune,0.01,0.7518472968097528,0.014494202258534337,0.7558641975308641,3,predictions,-0.0
+T3,"ResNet-18 from scratch, fine-tuned",scratch_finetune,0.1,0.9354193113092036,0.0010676720242372884,0.9377160493827161,3,predictions,0.0
+T3,"SimCLR A, fine-tuned",simclr_A_finetune,0.01,0.9023225596047038,0.006653328978199162,0.9054320987654321,3,predictions,0.0
+T3,"SimCLR A, fine-tuned",simclr_A_finetune,0.1,0.9596305260822019,0.0012063514156431812,0.9611728395061728,3,predictions,-0.0
+T3,"SimCLR B, fine-tuned",simclr_B_finetune,0.01,0.8632730615689169,0.005624819209245228,0.8681481481481481,3,predictions,0.0
+T3,"SimCLR B, fine-tuned",simclr_B_finetune,0.1,0.9471388101771193,0.0008481103235211877,0.9491975308641974,3,predictions,-0.0
+T4,"Bagging of trees, hand-made features",bagging,0.01,0.8155158160433906,0.004279049827990814,0.8256790123456791,3,predictions,0.0
+T4,"Bagging of trees, hand-made features",bagging,0.1,0.8884339245711069,0.0028260615124929903,0.8941975308641975,3,predictions,0.0
+T4,"XGBoost, hand-made features",xgb_classical,0.01,0.8197019513578699,0.001278113896538874,0.8306172839506173,3,predictions,-0.0
+T4,"XGBoost, hand-made features",xgb_classical,0.1,0.9173576672990517,0.0016733809579124507,0.9221604938271605,3,predictions,-0.0
+T4,"XGBoost, SimCLR A features",xgb_ssl,0.01,0.8781609545907881,0.0043427942058648925,0.8812962962962962,3,predictions,0.0
+T4,"XGBoost, SimCLR A features",xgb_ssl,0.1,0.9494602255470741,0.0012656029611865115,0.9512345679012345,3,predictions,-0.0
+T4,"XGBoost, both feature sets",xgb_both,0.01,0.8928233229766613,0.010412898865169343,0.8968518518518519,3,predictions,-0.0
+T4,"XGBoost, both feature sets",xgb_both,0.1,0.9501689245094832,0.0017682513820606515,0.9525925925925925,3,predictions,0.0
+T4,Stacking (out-of-fold),stack,0.01,0.8872583647269283,0.011318283698925687,0.8917283950617284,3,predictions,0.0
+T4,Stacking (out-of-fold),stack,0.1,0.945254976075335,0.0009881613665020238,0.9478395061728394,3,predictions,0.0
+T4,"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.01,0.9174329436836538,0.010118689206283163,0.9209876543209877,3,predictions,-0.0
+T4,"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.1,0.956880584425222,0.0021592968183832013,0.9589506172839507,3,predictions,0.0

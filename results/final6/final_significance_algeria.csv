@@ -1,0 +1,5 @@
+comparison,A,B,F1 diff (A-B),95% CI,p,p (Holm),significant
+pretraining with vs without Algeria,simclr_B_linear,simclr_A_linear,0.025,-0.005 to +0.057,0.0654,0.2616,no
+SSL vs best classical,simclr_A_linear,svm,-0.0,-0.039 to +0.045,0.845,1.0,no
+published SSL vs ours,ssl4eo_linear,simclr_A_linear,-0.041,-0.080 to -0.003,0.3877,1.0,no
+ImageNet 13 bands vs SimCLR,imagenet13_linear,simclr_A_linear,0.026,-0.032 to +0.080,0.4514,1.0,no

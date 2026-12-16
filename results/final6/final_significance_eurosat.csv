@@ -1,0 +1,23 @@
+budget,comparison,A,B,seed,F1 diff (A-B),95% CI,A only right,B only right,p,p < 0.05 in seeds,p (Holm),significant
+0.01,SSL vs best classical (RQ1),simclr_A_linear,svm,0,0.127,+0.117 to +0.139,760,196,5.8e-79,3/3,4.7e-78,yes
+0.01,SSL vs Random Forest,simclr_A_linear,rf,0,0.0843,+0.074 to +0.094,573,159,1.0e-55,3/3,6.3e-55,yes
+0.01,published SSL vs ours,ssl4eo_linear,simclr_A_linear,0,0.0215,+0.013 to +0.030,305,186,8.8e-08,3/3,2.6e-07,yes
+0.01,pretraining without vs with Algeria,simclr_A_linear,simclr_B_linear,0,0.0362,+0.029 to +0.044,296,127,1.2e-16,3/3,4.9e-16,yes
+0.01,SimCLR vs ImageNet (13 bands),simclr_A_linear,imagenet13_linear,0,0.0938,+0.084 to +0.104,760,264,3.2e-56,3/3,2.3e-55,yes
+0.01,ensemble average vs its best member,avg,simclr_A_linear,0,0.0079,+0.003 to +0.013,128,79,8.1e-04,2/3,8.1e-04,yes
+0.01,average vs stacking,avg,stack,0,0.0303,+0.024 to +0.037,245,84,2.1e-19,3/3,1.0e-18,yes
+0.01,SVM vs Random Forest,svm,rf,0,-0.0427,-0.054 to -0.032,339,489,2.1e-07,1/3,4.2e-07,yes
+0.1,SSL vs best classical (RQ1),simclr_A_linear,svm,0,0.03,+0.023 to +0.037,264,115,1.3e-14,3/3,8.0e-14,yes
+0.1,SSL vs Random Forest,simclr_A_linear,rf,0,0.0524,+0.045 to +0.060,347,87,7.9e-38,3/3,6.3e-37,yes
+0.1,published SSL vs ours,ssl4eo_linear,simclr_A_linear,0,0.018,+0.012 to +0.024,173,78,1.9e-09,3/3,7.7e-09,yes
+0.1,pretraining without vs with Algeria,simclr_A_linear,simclr_B_linear,0,0.017,+0.012 to +0.022,136,49,1.2e-10,3/3,5.8e-10,yes
+0.1,SimCLR vs ImageNet (13 bands),simclr_A_linear,imagenet13_linear,0,0.0529,+0.045 to +0.061,446,155,1.4e-33,3/3,9.6e-33,yes
+0.1,ensemble average vs its best member,avg,simclr_A_linear,0,0.004,-0.000 to +0.008,64,42,4.1e-02,3/3,4.1e-02,yes
+0.1,average vs stacking,avg,stack,0,0.0108,+0.006 to +0.016,113,55,9.0e-06,3/3,1.8e-05,yes
+0.1,SVM vs Random Forest,svm,rf,0,0.0223,+0.015 to +0.030,250,139,2.0e-08,3/3,5.9e-08,yes
+1.0,SSL vs best classical (RQ1),simclr_A_linear,svm,0,0.0069,+0.001 to +0.013,125,92,3.0e-02,3/3,3.0e-02,yes
+1.0,SSL vs Random Forest,simclr_A_linear,rf,0,0.0342,+0.028 to +0.041,237,68,4.5e-23,3/3,2.3e-22,yes
+1.0,published SSL vs ours,ssl4eo_linear,simclr_A_linear,0,0.015,+0.010 to +0.020,124,45,9.8e-10,3/3,2.9e-09,yes
+1.0,pretraining without vs with Algeria,simclr_A_linear,simclr_B_linear,0,0.0135,+0.009 to +0.019,116,46,3.7e-08,3/3,7.3e-08,yes
+1.0,SimCLR vs ImageNet (13 bands),simclr_A_linear,imagenet13_linear,0,0.0374,+0.030 to +0.045,311,106,1.9e-24,3/3,1.1e-23,yes
+1.0,SVM vs Random Forest,svm,rf,0,0.0273,+0.021 to +0.034,201,65,2.4e-17,3/3,9.7e-17,yes
