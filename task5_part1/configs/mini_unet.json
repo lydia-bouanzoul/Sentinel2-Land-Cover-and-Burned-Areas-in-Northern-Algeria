@@ -1,0 +1,46 @@
+{
+  "task": "T5 mini config: quick training on the synthetic events (tests, demo)",
+  "bands": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B11",
+    "B12",
+    "B8A"
+  ],
+  "tile": 64,
+  "train_mask": "mask",
+  "eval_mask": "mask_manual",
+  "seed": 0,
+  "train_fraction": 1.0,
+  "epochs": 2,
+  "patience": 2,
+  "batch_size": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "pos_weight": null,
+  "dice_weight": 1.0,
+  "threshold": 0.5,
+  "amp": false,
+  "models": {
+    "unet_scratch": {
+      "init": "random",
+      "encoder_lr_mult": 1.0
+    },
+    "unet_imagenet": {
+      "init": "torchvision resnet18",
+      "encoder_lr_mult": 0.1
+    },
+    "unet_simclr": {
+      "init": "Task 3 SimCLR",
+      "encoder_lr_mult": 0.1,
+      "checkpoint": "simclr_B_encoder_12bands.pt"
+    }
+  }
+}

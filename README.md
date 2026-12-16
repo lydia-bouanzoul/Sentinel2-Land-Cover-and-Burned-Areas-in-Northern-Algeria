@@ -17,8 +17,21 @@ src/
   fire_events.py    download + tile one fire event (Sentinel-2 L2A, Planetary Computer)
   algeria_tiles.py  unlabelled Algerian L1C patches + WorldCover hints (Google Earth Engine)
   labeler.py        click-to-label tool for the Algerian test set, Cohen's kappa
+  evaluation/       T5 part 1: shared evaluator, dNBR + pixel RF baselines, synthetic events
+  inventory.py      T5 part 1 A1: data inventory, event list, DATA_GAPS.md
+  preprocess.py     T5 part 1 A2: alignment checks, valid masks, norm stats, QA previews
+  mask_audit.py     T5 part 1 A3: label audit, review priority, QC montage
+  make_manifest.py  T5 part 1 A4: frozen manifest + leakage check
+  compare.py        T5 part 1 A8: comparison tables, Table C, figures, notes
+  demo_predict.py   T5 part 1 A9: predict_tile contract + demo CLI
+  task5_app.py      T5 part 1 A9: Tkinter demo app (--selftest, --gui-test, window)
+  task5_common.py   T5 part 1 shared helpers (paths, valid masks, dNBR, RGB, overlays)
+  resnet_stub.py    T5 part 1: load_unet of the hand-off contract
 scripts/
   check_leakage.py  run after every data change; exits with an error if a split leaks
+  make_synthetic_event.py   build the synthetic T5 part 1 project and run A1-A9 end to end
+  download_real_events.py   re-download the 4 fire events from Planetary Computer (real data)
+  retrain_real_models.py   retrain the demo checkpoint and pixel RF on the real events
 splits/             frozen splits (never edit by hand)
   eurosat_splits.csv       one row per EuroSAT file: split + 1 %/10 % budgets for seeds 0, 1, 2
   norm_stats.json          per-band mean/std on EuroSAT TRAIN only
@@ -27,6 +40,7 @@ splits/             frozen splits (never edit by hand)
   algeria_test_boxes.json  boxes reserved for the Algerian test set (excluded from SSL pretraining)
   algeria_testset.csv      labelled Algerian test patches
 data_meta/          one JSON per fire event: dates, box, source, dNBR offset, burned fraction, mask quality
+tests/              pytest on synthetic data (no Drive needed): python -m pytest tests -q
 ```
 
 Data files (`.npz`, several GB) live on the team Google Drive in `MyDrive/pattern_recognition/`, not in git.
@@ -66,15 +80,24 @@ python scripts/check_leakage.py
 ```
 
 
-## Task 5 — Burned-Area Segmentation (Part 1, Student 1)
+## Task 5 part 1 (student 1)
 
-Full baseline pipeline (A1–A9): preprocessing and mask audit, event-safe splits, dNBR thresholding (Key & Benson, 0.27 frozen on validation), pixel-level Random Forest, the shared evaluation framework used by Part 2, and a Streamlit demo with four bundled sample tiles.
+The student 1 half of Task 5 is in `src/` and `task5_part1/`: A1-A9 (data inventory, preprocessing, mask
+audit, frozen manifest, dNBR and pixel Random Forest baselines, the shared evaluator used by every Task 5
+method, comparison tables and the demo application), plus a bundled synthetic project that runs without the
+Drive. On a fresh clone:
 
 ```bash
-cd task5_part1
-pip install -r requirements.txt
-python -m src.demo_predict
-streamlit run app/streamlit_app.py
+python scripts/make_synthetic_event.py --all      # A1-A9 + demo checkpoint + 39 tests + VERIFICATION.md
+python -m pytest tests/test_task5_part1.py -q
+python -m src.evaluation.run_evaluation           # scores the stored predictions
+python -m src.task5_app                            # Tkinter demo (standard library, no Streamlit)
 ```
 
-The full reproduce-in-order recipe is in [task5_part1/README.md](task5_part1/README.md). The report is [Task 5 Part 1 Report Burned-Area Baselines dNBR RF and Shared Evaluation.pdf](rapport_files/Task%205%20Part%201%20Report%20Burned-Area%20Baselines%20dNBR%20RF%20and%20Shared%20Evaluation.pdf). Large source data and generated model and prediction files are excluded from git; configure `T5_DRIVE` as described in the package README for the full pipeline.
+`task5_part1/README.md` is the operating manual (prediction contract, real-data commands, and the list of
+faults of the previous Part 1 branch that this rework fixes). U-Net inference goes through the same
+`Segmenter` API as the student 2 runs. The current report is [task5_part1/REPORT.md](task5_part1/REPORT.md);
+the submitted PDF stays in
+[rapport_files](rapport_files/Task%205%20Part%201%20Report%20Burned-Area%20Baselines%20dNBR%20RF%20and%20Shared%20Evaluation.pdf).
+Large source data and generated model and prediction files are excluded from git; configure `T5_DRIVE` as
+described in the package README for the full pipeline.

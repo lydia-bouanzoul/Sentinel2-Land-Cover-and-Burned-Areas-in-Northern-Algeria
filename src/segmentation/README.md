@@ -226,6 +226,12 @@ validation C from the same grid. Baselines from the student 1 report (2026-12-12
 scored with that evaluator on Colab on 2026-12-13 (notebook cell 14); U-Net rows: mean ± standard deviation over
 the 3 seeds, 100 % of the training tiles.
 
+> The reworked, tested student 1 package (A1-A9: data, labels, dNBR + pixel RF baselines, this evaluator,
+> `predict_tile` demo and Tkinter app) is now in the repository: code in `src/`, deliverables in
+> `task5_part1/`. It runs on a fresh clone with `python scripts/make_synthetic_event.py --all` and its own
+> 39 tests (`tests/test_task5_part1.py`). See `task5_part1/README.md`. The `load_unet` hand-off loader is
+> `src/resnet_stub.py`.
+
 | Method | Input | Test IoU | Dice | Precision | Recall |
 | --- | --- | --- | --- | --- | --- |
 | dNBR >= 0.27, offset-corrected | pre + post | 0.964 | 0.982 | 0.980 | 0.983 |
@@ -381,7 +387,7 @@ Made by notebook cell 14 and kept on Drive (`MyDrive/task5/for_student1/`, about
 | `results/preds_unet_<variant>_seed<k>/<event>.npz` | the 9 main runs on events A, B, C and D in the student 1 evaluator format: `prob` (float16, `[n, 64, 64]`), tile i = row i of `<event>.npz` |
 | `results/preds_unet/<event>.npz` | the same for the demo model |
 | `models/unet_best.pt` | demo model: checkpoint of `unet_imagenet_seed2_frac1.0`, the main run with the best validation IoU (test D not used to choose it) |
-| `code/resnet_stub.py` | `load_unet(path)`, imported by the student 1 demo (`src/demo_predict.py`): the U-Net in eval mode, float32 `[B, 12, H, W]` standardised -> raw logits `[B, 1, H, W]` |
+| `code/resnet_stub.py` | `load_unet(path)`, kept for code written against the hand-off zip (the repository copy is `src/resnet_stub.py`): the U-Net in eval mode, float32 `[B, 12, H, W]` standardised -> raw logits `[B, 1, H, W]`. The reworked student 1 demo (`src/demo_predict.py`) normally uses `Segmenter`, which applies the checkpoint normalisation. |
 | `code/src/...` | `src/segmentation/__init__.py`, `src/segmentation/unet.py`, `src/resnet18_ms.py`, the only modules `load_unet` needs |
 | `eval_check/` | the student 1 evaluator output on these 10 folders |
 

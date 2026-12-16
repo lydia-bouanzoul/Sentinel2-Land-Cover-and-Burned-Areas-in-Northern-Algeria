@@ -1,26 +1,26 @@
-path,asset_type,event,size_bytes,detail,fingerprint,checked_at
-algeria_processed/event_A_Tizi_Ouzou_2021.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_A_Tizi_Ouzou_2021,43337532,"tile archive (X, X_pre, mask, origins, dnbr)",,2026-12-12
-algeria_processed/event_A_Tizi_Ouzou_2021_full.npz,"full-scene archive (dnbr, mask, post)",event_A_Tizi_Ouzou_2021,22431339,"full-scene archive (dnbr, mask, post)",,2026-12-12
-algeria_processed/event_A_Tizi_Ouzou_2021.json,event metadata,event_A_Tizi_Ouzou_2021,1104,"Sentinel-2 L2A (Planetary Computer); bands=B01,B02,B03,B04,B05,B06,B07,B08,B09,B11,B12,B8A; pre=2021-07-15..2021-08-05 post=2021-08-20..2021-09-15; EPSG:32631 @ 10 m",,2026-12-12
-algeria_processed/event_A_Tizi_Ouzou_2021_check.png,quick-look PNG,event_A_Tizi_Ouzou_2021,1157270,quick-look PNG,,2026-12-12
-algeria_processed/event_B_Bejaia_2023.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_B_Bejaia_2023,42274905,"tile archive (X, X_pre, mask, origins, dnbr)",,2026-12-12
-algeria_processed/event_B_Bejaia_2023_full.npz,"full-scene archive (dnbr, mask, post)",event_B_Bejaia_2023,22849712,"full-scene archive (dnbr, mask, post)",,2026-12-12
-algeria_processed/event_B_Bejaia_2023.json,event metadata,event_B_Bejaia_2023,1176,"Sentinel-2 L2A (Planetary Computer); bands=B01,B02,B03,B04,B05,B06,B07,B08,B09,B11,B12,B8A; pre=2023-07-01..2023-07-20 post=2023-08-01..2023-08-25; EPSG:32631 @ 10 m",,2026-12-12
-algeria_processed/event_B_Bejaia_2023_check.png,quick-look PNG,event_B_Bejaia_2023,1044203,quick-look PNG,,2026-12-12
-algeria_processed/event_C_Eltarf_2022.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_C_Eltarf_2022,41246204,"tile archive (X, X_pre, mask, origins, dnbr)",,2026-12-12
-algeria_processed/event_C_Eltarf_2022_full.npz,"full-scene archive (dnbr, mask, post)",event_C_Eltarf_2022,21612337,"full-scene archive (dnbr, mask, post)",,2026-12-12
-algeria_processed/event_C_Eltarf_2022.json,event metadata,event_C_Eltarf_2022,1321,"Sentinel-2 L2A (Planetary Computer); bands=B01,B02,B03,B04,B05,B06,B07,B08,B09,B11,B12,B8A; pre=2022-07-20..2022-08-10 post=2022-08-22..2022-09-15; EPSG:32632 @ 10 m",,2026-12-12
-algeria_processed/event_C_Eltarf_2022_check.png,quick-look PNG,event_C_Eltarf_2022,1016417,quick-look PNG,,2026-12-12
-algeria_processed/event_D_jijel_2026.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_D_jijel_2026,50783182,"tile archive (X, X_pre, mask, origins, dnbr)",,2026-12-12
-algeria_processed/event_D_jijel_2026_full.npz,"full-scene archive (dnbr, mask, post)",event_D_jijel_2026,27564497,"full-scene archive (dnbr, mask, post)",,2026-12-12
-algeria_processed/event_D_jijel_2026.json,event metadata,event_D_jijel_2026,1341,"Sentinel-2 L2A (Planetary Computer); bands=B01,B02,B03,B04,B05,B06,B07,B08,B09,B11,B12,B8A; pre=2026-08-01..2026-08-22 post=2026-09-05..2026-09-30; EPSG:32631 @ 10 m",,2026-12-12
-algeria_processed/event_D_jijel_2026_check.png,quick-look PNG,event_D_jijel_2026,1089415,quick-look PNG,,2026-12-12
-repo_files/splits/events_split.json,repo file,,161,splits/events_split.json,,2026-12-12
-repo_files/splits/events_loeo.json,repo file,,734,splits/events_loeo.json,,2026-12-12
-repo_files/data_meta/event_A_Tizi_Ouzou_2021.json,repo file,,1104,data_meta/event_A_Tizi_Ouzou_2021.json,,2026-12-12
-repo_files/data_meta/event_B_Bejaia_2023.json,repo file,,1176,data_meta/event_B_Bejaia_2023.json,,2026-12-12
-repo_files/data_meta/event_C_Eltarf_2022.json,repo file,,1321,data_meta/event_C_Eltarf_2022.json,,2026-12-12
-repo_files/data_meta/event_D_jijel_2026.json,repo file,,1341,data_meta/event_D_jijel_2026.json,,2026-12-12
-upload_task3/task3_for_T5/simclr_A_encoder_13bands.pt,Task 3 hand-off (encoder for the U-Net),,44775021,simclr_A_encoder_13bands.pt,,2026-12-12
-upload_task3/task3_for_T5/simclr_B_encoder_12bands.pt,Task 3 hand-off (encoder for the U-Net),,44772717,simclr_B_encoder_12bands.pt,,2026-12-12
-upload_task3/task3_for_T5/simclr_B_encoder_13bands.pt,Task 3 hand-off (encoder for the U-Net),,44775021,simclr_B_encoder_13bands.pt,,2026-12-12
+path,asset_type,event,size_bytes,detail,fingerprint,checked_at,status
+task5_part1/data/processed/events/event_A_Tizi_Ouzou_2021.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_A_Tizi_Ouzou_2021,1683665,"X(12, 12, 64, 64):uint16; X_pre(12, 12, 64, 64):uint16; mask(12, 64, 64):uint8; origins(12, 2):int64; dnbr(12, 64, 64):float16; mask values [0, 1, 255]; burned 0.0881",99fe48e7f804:1683665,2026-12-15,ok
+task5_part1/data/processed/events/event_A_Tizi_Ouzou_2021_full.npz,"full-scene archive (dnbr, mask, post)",event_A_Tizi_Ouzou_2021,945973,"dnbr(192, 256):float32; mask(192, 256):uint8; post(12, 192, 256):uint16",a3c856889624:945973,2026-12-15,ok
+task5_part1/data/processed/events/event_A_Tizi_Ouzou_2021.json,event metadata (events folder),event_A_Tizi_Ouzou_2021,1104,synthetic=True; n_tiles=12,67377b32f4b3:1104,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_A_Tizi_Ouzou_2021.json,event metadata (data_meta),event_A_Tizi_Ouzou_2021,1104,synthetic=True; n_tiles=12,67377b32f4b3:1104,2026-12-15,ok
+task5_part1/data/processed/events/event_A_Tizi_Ouzou_2021_check.png,quick-look PNG,event_A_Tizi_Ouzou_2021,-1,MISSING (optional),,2026-12-15,MISSING
+task5_part1/data/processed/events/event_B_Bejaia_2023.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_B_Bejaia_2023,1688957,"X(12, 12, 64, 64):uint16; X_pre(12, 12, 64, 64):uint16; mask(12, 64, 64):uint8; origins(12, 2):int64; dnbr(12, 64, 64):float16; mask values [0, 1, 255]; burned 0.0675",eed8b2839497:1688957,2026-12-15,ok
+task5_part1/data/processed/events/event_B_Bejaia_2023_full.npz,"full-scene archive (dnbr, mask, post)",event_B_Bejaia_2023,948601,"dnbr(192, 256):float32; mask(192, 256):uint8; post(12, 192, 256):uint16",2629728257a5:948601,2026-12-15,ok
+task5_part1/data/processed/events/event_B_Bejaia_2023.json,event metadata (events folder),event_B_Bejaia_2023,1095,synthetic=True; n_tiles=12,f3954a4906a3:1095,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_B_Bejaia_2023.json,event metadata (data_meta),event_B_Bejaia_2023,1095,synthetic=True; n_tiles=12,f3954a4906a3:1095,2026-12-15,ok
+task5_part1/data/processed/events/event_B_Bejaia_2023_check.png,quick-look PNG,event_B_Bejaia_2023,-1,MISSING (optional),,2026-12-15,MISSING
+task5_part1/data/processed/events/event_C_Eltarf_2022.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_C_Eltarf_2022,1690228,"X(12, 12, 64, 64):uint16; X_pre(12, 12, 64, 64):uint16; mask(12, 64, 64):uint8; origins(12, 2):int64; dnbr(12, 64, 64):float16; mask_manual(12, 64, 64):uint8; mask values [0, 1, 255]; burned 0.0727",270edfae9a3b:1690228,2026-12-15,ok
+task5_part1/data/processed/events/event_C_Eltarf_2022_full.npz,"full-scene archive (dnbr, mask, post)",event_C_Eltarf_2022,947049,"dnbr(192, 256):float32; mask(192, 256):uint8; post(12, 192, 256):uint16",266f8dad27fe:947049,2026-12-15,ok
+task5_part1/data/processed/events/event_C_Eltarf_2022.json,event metadata (events folder),event_C_Eltarf_2022,1113,synthetic=True; n_tiles=12,16206097d44f:1113,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_C_Eltarf_2022.json,event metadata (data_meta),event_C_Eltarf_2022,1113,synthetic=True; n_tiles=12,16206097d44f:1113,2026-12-15,ok
+task5_part1/data/processed/events/event_C_Eltarf_2022_check.png,quick-look PNG,event_C_Eltarf_2022,-1,MISSING (optional),,2026-12-15,MISSING
+task5_part1/data/processed/events/event_D_jijel_2026.npz,"tile archive (X, X_pre, mask, origins, dnbr)",event_D_jijel_2026,1683121,"X(12, 12, 64, 64):uint16; X_pre(12, 12, 64, 64):uint16; mask(12, 64, 64):uint8; origins(12, 2):int64; dnbr(12, 64, 64):float16; mask_manual(12, 64, 64):uint8; mask values [0, 1, 255]; burned 0.1098",df36c0ff5414:1683121,2026-12-15,ok
+task5_part1/data/processed/events/event_D_jijel_2026_full.npz,"full-scene archive (dnbr, mask, post)",event_D_jijel_2026,943970,"dnbr(192, 256):float32; mask(192, 256):uint8; post(12, 192, 256):uint16",887f647b5673:943970,2026-12-15,ok
+task5_part1/data/processed/events/event_D_jijel_2026.json,event metadata (events folder),event_D_jijel_2026,1111,synthetic=True; n_tiles=12,7bdaec778fb9:1111,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_D_jijel_2026.json,event metadata (data_meta),event_D_jijel_2026,1111,synthetic=True; n_tiles=12,7bdaec778fb9:1111,2026-12-15,ok
+task5_part1/data/processed/events/event_D_jijel_2026_check.png,quick-look PNG,event_D_jijel_2026,-1,MISSING (optional),,2026-12-15,MISSING
+task5_part1/data/processed/splits/events_split.json,repo split file,,161,splits/events_split.json,,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_A_Tizi_Ouzou_2021.json,repo event metadata,event_A_Tizi_Ouzou_2021,1104,repo_files copy,,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_B_Bejaia_2023.json,repo event metadata,event_B_Bejaia_2023,1095,repo_files copy,,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_C_Eltarf_2022.json,repo event metadata,event_C_Eltarf_2022,1113,repo_files copy,,2026-12-15,ok
+task5_part1/data/processed/data_meta/event_D_jijel_2026.json,repo event metadata,event_D_jijel_2026,1111,repo_files copy,,2026-12-15,ok
