@@ -1,5 +1,7 @@
+"""T4 - Bagging, XGBoost, Stacking OOF, leakage check and diversity.
 
-"""T4 - Bagging, XGBoost, Stacking OOF, leakage check and diversity."""
+v2 (2026-12-16): XGBoost no longer uses the validation set for early stopping (label leak at
+small budgets); it trains a fixed 400 trees on the budget's own labels. Nothing else changed."""
 
 import argparse
 import warnings
@@ -165,7 +167,12 @@ class XGBWrapper:
         return self.model.predict_proba(X)
 
 
-def fit_xgb(Xtr, ytr, Xva, yva, seed):
+def fit_xgb(Xtr, ytr, seed):
+    """
+    Trains XGBoost on the training labels of the budget only (fixed 400 trees).
+    No validation data or labels are used (v2: the old version used the 2,700
+    validation labels for early stopping, even at the 1% budget).
+    """
     classes = np.unique(ytr)
 
     if len(classes) < 2:
@@ -173,6 +180,8 @@ def fit_xgb(Xtr, ytr, Xva, yva, seed):
             "XGBoost nécessite au moins deux classes dans le train."
         )
 
+    # XGBoost attend des étiquettes consécutives : 0, 1, 2, ...
+    # On conserve ensuite les identifiants originaux dans XGBWrapper.
     mapping = {int(c): i for i, c in enumerate(classes)}
     ytr_mapped = np.array([mapping[int(v)] for v in ytr])
 
@@ -186,24 +195,12 @@ def fit_xgb(Xtr, ytr, Xva, yva, seed):
             tree_method="hist",
             random_state=seed,
             n_jobs=-1,
-            eval_metric="mlogloss",
-            early_stopping_rounds=20
+            eval_metric="mlogloss"
         )
 
-        valid = np.isin(yva, classes)
-
-        if valid.any():
-            yva_mapped = np.array(
-                [mapping[int(v)] for v in yva[valid]]
-            )
-            model.fit(
-                Xtr,
-                ytr_mapped,
-                eval_set=[(Xva[valid], yva_mapped)],
-                verbose=False
-            )
-        else:
-            model.fit(Xtr, ytr_mapped, verbose=False)
+        # Pas d'early stopping sur le jeu de validation :
+        # le modèle est entraîné uniquement sur Xtr et ytr.
+        model.fit(Xtr, ytr_mapped, verbose=False)
 
     else:
         model = HistGradientBoostingClassifier(
@@ -258,12 +255,8 @@ def fit_base(name, kind, constructor, D, positions, seed):
     Xtr_scaled = scaler.fit_transform(Xtr)
 
     if name == "xgb":
-        Xva = scaler.transform(feats(D, "val", kind))
-        model = fit_xgb(
-            Xtr_scaled, ytr,
-            Xva, D["val"]["y"],
-            seed
-        )
+        # v2: XGBoost receives the training data of the budget only.
+        model = fit_xgb(Xtr_scaled, ytr, seed)
     else:
         model = constructor()
         model.fit(Xtr_scaled, ytr)
