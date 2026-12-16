@@ -4,7 +4,7 @@ Any PC that clones the repository can verify the full stack in a few minutes:
 
     python scripts/make_synthetic_event.py --all
 
-writes under --out (default task5_part1/):
+writes under --out (default synthetic_data/):
     data/processed/events/<event>.npz + _full.npz + .json   the synthetic events (same format as Drive)
     data/processed/data_meta/<event>.json                    metadata with the dNBR offset
     data/processed/splits/events_split.json                  the frozen train/val/test split
@@ -151,7 +151,8 @@ def write_part1_config(path, info):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--out', default='task5_part1', help='project root (default task5_part1/)')
+    ap.add_argument('--out', default='synthetic_data',
+                    help='isolated fixture root (default synthetic_data/; keeps real Task 5 files untouched)')
     ap.add_argument('--tiles', type=int, default=12, help='tiles per synthetic event')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--epochs', type=int, default=2, help='training epochs of the demo checkpoint')

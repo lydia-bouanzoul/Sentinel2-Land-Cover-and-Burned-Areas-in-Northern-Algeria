@@ -22,14 +22,14 @@ Returns {method: dict}: 'unet' and 'rf' give 'proba' in [0, 1], 'dnbr' gives the
 pre-fire tiles, unknown method) raise ValueError with the fix in the message.
 
 Command line:
-    python -m src.demo_predict                       # bundled synthetic event, auto checkpoint/RF
+    python -m src.demo_predict --event_dir <event-folder> --event event_D_jijel_2026
     python -m src.demo_predict --event_dir /content/drive/MyDrive/pattern_recognition/algeria_processed \
         --event event_D_jijel_2026 --checkpoint models/unet_best.pt --methods unet dnbr --out figures/demo.png
     python -m src.demo_predict --selftest            # parity check against the offline prediction rasters
 
 The U-Net slot reports its absence honestly instead of pretending; when a checkpoint is present it
-activates automatically. Everything runs on the bundled synthetic project on any PC that clones the
-repository (see scripts/make_synthetic_event.py --all).
+activates automatically. This CLI expects full event archives or an explicitly generated synthetic
+fixture. The desktop app has its own fallback to the real sample tiles in `task5_part1/app_samples/`.
 """
 import argparse
 import json
@@ -363,7 +363,7 @@ def _frozen_threshold(method):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--event_dir', default=str(DEFAULT_ROOT / 'data' / 'processed' / 'events'),
-                    help='folder with the <event>.npz fire tiles (default: bundled synthetic project)')
+                    help='folder with the <event>.npz fire tiles (full Drive data or generated fixture)')
     ap.add_argument('--event', default='event_D_jijel_2026', help='e.g. event_D_jijel_2026')
     ap.add_argument('--checkpoint', help='Task 5 best.pt; default: auto-discovered (models/unet_best.pt, '
                                          'task5_part1/models/unet_best.pt, synthetic_data/runs/.../best.pt)')
@@ -385,8 +385,9 @@ def main(argv=None):
 
     event_dir = Path(a.event_dir)
     if not event_dir.exists():
-        raise SystemExit(f'event folder not found: {event_dir}\nOn a fresh clone run: '
-                         f'python scripts/make_synthetic_event.py --all')
+        raise SystemExit(f'event folder not found: {event_dir}\nProvide a local event archive folder '
+                         'with --event_dir. The app can use the real demo samples in '
+                         'task5_part1/app_samples/.')
     if a.selftest:
         print(json.dumps(self_test(a.event, (a.tiles or [0])[0], event_dir, a.pred_root,
                                     a.checkpoint, a.rf_model), indent=2))

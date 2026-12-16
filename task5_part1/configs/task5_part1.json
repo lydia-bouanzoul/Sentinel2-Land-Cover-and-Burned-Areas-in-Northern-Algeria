@@ -1,5 +1,5 @@
 {
-  "task": "Task 5 part 1 (student 1): data, baselines, shared evaluator, demo",
+  "task": "Task 5 part 1 synthetic fixture config (offline tests and demo)",
   "synthetic": true,
   "paths": {
     "processed": "data/processed",

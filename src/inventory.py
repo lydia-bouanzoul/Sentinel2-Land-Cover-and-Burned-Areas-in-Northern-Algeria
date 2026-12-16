@@ -1,7 +1,7 @@
 """A1 - Repository inventory and data audit for Task 5 (student 1).
 
-Walks an event folder (the bundled synthetic project, a laptop copy of the Drive folder, or a synthetic
-project built by `src.evaluation.synthetic`), lists every Task-5 asset with size / format / band count /
+Walks a local Drive event folder or a synthetic project built by `src.evaluation.synthetic`, lists
+every Task-5 asset with size / format / band count /
 tile count / mask values, and writes:
 
     data_inventory.csv   one row per file or array asset (events + split files)
@@ -177,7 +177,7 @@ def data_gaps_md(inv, event_dir, repo_files, synthetic):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--event_dir', default=str(DEFAULT_ROOT / 'data' / 'processed' / 'events'),
-                    help='folder with the <event>.npz fire tiles (default: the bundled synthetic project)')
+                    help='folder with the <event>.npz fire tiles (full Drive data or generated fixture)')
     ap.add_argument('--data_meta', default=None, help='folder with <event>.json (default: the event folder)')
     ap.add_argument('--splits', default=None, help='split file (default: task5_part1/splits/events_split.json)')
     ap.add_argument('--events', nargs='+', default=None, help='restrict to these events (default: the split)')
@@ -187,8 +187,10 @@ def main(argv=None):
 
     event_dir = Path(a.event_dir)
     if not event_dir.exists():
-        raise SystemExit(f'event folder not found: {event_dir}\nOn a fresh clone run: '
-                         f'python scripts/make_synthetic_event.py --all')
+        raise SystemExit(f'event folder not found: {event_dir}\nProvide a local copy of the full event '
+                         'tiles with --event_dir. For an isolated offline fixture, run '
+                         'python scripts/make_synthetic_event.py --all and point --event_dir at '
+                         'synthetic_data/data/processed/events (those outputs are synthetic).')
     data_meta = Path(a.data_meta) if a.data_meta else event_dir
     split_path = a.splits or str(DEFAULT_ROOT / 'splits' / 'events_split.json')
     if Path(split_path).exists():

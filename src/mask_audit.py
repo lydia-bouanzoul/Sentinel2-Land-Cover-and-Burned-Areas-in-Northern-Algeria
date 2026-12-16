@@ -254,8 +254,9 @@ def main(argv=None):
 
     event_dir = Path(a.event_dir)
     if not event_dir.exists():
-        raise SystemExit(f'event folder not found: {event_dir}\nOn a fresh clone run: '
-                         f'python scripts/make_synthetic_event.py --all')
+        raise SystemExit(f'event folder not found: {event_dir}\nProvide a local full event archive '
+                         'folder with --event_dir. To generate an isolated synthetic fixture, run '
+                         'python scripts/make_synthetic_event.py --all and pass its events folder.')
     data_meta = Path(a.data_meta) if a.data_meta else event_dir
     split_path = a.splits or str(DEFAULT_ROOT / 'splits' / 'events_split.json')
     splits = load_split(split_path) if Path(split_path).exists() else {}

@@ -13,8 +13,8 @@ The fire-event tiles were already exported to a common grid by Task 1 (Level-2A 
   5. writes QA previews (RGB before/after, SWIR false colour, recomputed dNBR) and a preprocessing
      report with per-band summaries.
 
-It works on the bundled synthetic project, a synthetic project built by `src.evaluation.synthetic`,
-or a laptop copy of the Drive `algeria_processed` folder. A missing full-scene archive, missing
+It works on a synthetic project built by `src.evaluation.synthetic` or a local copy of the Drive
+`algeria_processed` folder. A missing full-scene archive, missing
 stored dNBR or missing pre-fire bands are reported and handled (recomputed / skipped), never a crash.
 
 Outputs:
@@ -169,8 +169,9 @@ def main(argv=None):
 
     event_dir = Path(a.event_dir)
     if not event_dir.exists():
-        raise SystemExit(f'event folder not found: {event_dir}\nOn a fresh clone run: '
-                         f'python scripts/make_synthetic_event.py --all')
+        raise SystemExit(f'event folder not found: {event_dir}\nProvide a local full event archive '
+                         'folder with --event_dir. To generate an isolated synthetic fixture, run '
+                         'python scripts/make_synthetic_event.py --all and pass its events folder.')
     data_meta = Path(a.data_meta) if a.data_meta else event_dir
     split_path = a.splits or str(DEFAULT_ROOT / 'splits' / 'events_split.json')
     splits = load_split(split_path) if Path(split_path).exists() else {}

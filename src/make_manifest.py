@@ -5,8 +5,8 @@ Split rule: BY FIRE EVENT, before tiling - the team's frozen split
 test = {D Jijel 2026}. No tile, origin or pixel moves between splits, so no event leakage is possible.
 The manifest freezes this for the baselines AND Student 2's U-Net experiments.
 
-It runs on the bundled synthetic project, a synthetic project built by `src.evaluation.synthetic`, or a
-laptop copy of the Drive `algeria_processed` folder; the split file is the source of truth (no Drive
+It runs on a synthetic project built by `src.evaluation.synthetic` or a local copy of the Drive
+`algeria_processed` folder; the split file is the source of truth (no Drive
 `repo_files` dependency).
 
 Output:
@@ -130,8 +130,9 @@ def main(argv=None):
 
     event_dir = Path(a.event_dir)
     if not event_dir.exists():
-        raise SystemExit(f'event folder not found: {event_dir}\nOn a fresh clone run: '
-                         f'python scripts/make_synthetic_event.py --all')
+        raise SystemExit(f'event folder not found: {event_dir}\nProvide a local full event archive '
+                         'folder with --event_dir. To generate an isolated synthetic fixture, run '
+                         'python scripts/make_synthetic_event.py --all and pass its events folder.')
     data_meta = Path(a.data_meta) if a.data_meta else event_dir
     splits = load_split(a.splits)
     seed_everything(a.seed)

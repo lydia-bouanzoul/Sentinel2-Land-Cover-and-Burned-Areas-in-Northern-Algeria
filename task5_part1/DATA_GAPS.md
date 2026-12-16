@@ -1,15 +1,34 @@
-# Data gaps and flagged items (A1)
+# Data availability and gaps
 
-_Inventory generated 2026-12-15 against `task5_part1/data/processed/events` (repo files: `task5_part1/data/processed`). Full file list: `data_inventory.csv`._
+## What is tracked in this repository
 
-## Missing / flagged assets
-- 4 optional quick-look PNG(s) not present (A2 can generate QA previews).
+- `data_meta/` contains verified real-event metadata, including source references, dates, event bounds,
+  processing offsets and full tile counts.
+- `task5_part1/app_samples/` contains 12 real sample tiles (three per event) and compact models used
+  by the offline app.
+- `task5_part1/results/task5_metrics.csv`, `task5_tableC.csv` and related comparison tables contain
+  the real-event evaluation results for the complete events.
 
-> **This inventory describes a SYNTHETIC project** built by `src.evaluation.synthetic` so the pipeline runs without the team Drive. Its numbers are not real burned-area measurements. For the real events, pass `--event_dir` pointing at the Drive `algeria_processed` folder.
+## What is stored outside GitHub
 
-## Known data-quality findings (detailed audit in A3: src.mask_audit)
-- **F1 - label provenance is dNBR, not an independent product.** The reference masks are produced by thresholding offset-corrected dNBR (0.27, morphological opening, small-hole fill, water/cloud -> 255). They are *provisional* labels; scores of the dNBR baseline against them are an upper bound, not an independent accuracy claim.
-- **F2 - internal consistency.** The stored dNBR is reproducible from the delivered pre/post tiles with NBR(B08, B12); A2/A3 recompute it and report the regression.
-- **F3 - no SCL band in the 12-band tiles.** Cloud/shadow/water invalid pixels are folded into mask 255, but per-pixel cloud flags for new predictions cannot be derived; the valid mask uses the DN>0 rule.
-- **F4 - hand correction pending.** `manual_correction` records are empty; A3 writes the review-priority list and `src.masks.correct_mask` consumes `drop_ids`, `erase_boxes` and `add_boxes`.
-- **F5 - one Task 2 land-cover prediction file** (`preds/rf_b0.01_seed0_test.csv`) is not part of Task 5 and does not affect it.
+The full real tile archives (1,914 tiles total) are too large for GitHub and are not in this clone.
+The team source is `MyDrive/pattern_recognition/algeria_processed/`, with one directory per event. The
+older code under the Drive's `repo_files/` folder is not part of the data and must not be copied into
+this repository. Full-data preprocessing, mask audit and manifest checks cannot be reproduced until
+the event tiles are available locally.
+
+## Event inventory
+
+See `event_list.csv` for the verified real metadata. Counts are 484 (Tizi Ouzou), 484 (Bejaia), 462
+(El Tarf) and 484 (Jijel). The checked-in inventory in `data_inventory.csv` distinguishes the tracked
+sample tiles from the external full dataset.
+
+## Label and evaluation caveats
+
+- The fire event sources and Sentinel-2 product are listed in the root `data_meta/*.json` files.
+- Reference masks are provisional dNBR-derived labels; scores against those masks are not an
+  independent validation against official per-pixel burn perimeters.
+- The stored results are full-event results, but their inputs are outside GitHub. Do not infer that a
+  local app sample or synthetic test fixture reproduces those tables.
+- Audit outputs and QC/preprocessing/demo figures from an earlier synthetic 12-tile run were removed.
+  Recreate those outputs only with the full Drive event tiles.

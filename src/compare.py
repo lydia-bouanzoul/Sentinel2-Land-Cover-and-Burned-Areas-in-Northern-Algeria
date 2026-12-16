@@ -12,7 +12,7 @@ Reads results/task5_metrics.csv (written by the shared evaluator, A7) and produc
 
 Everything is traceable to the CSV: the same numbers appear in the figures and the notes. Missing
 prediction folders are reported and their figures are skipped, never a crash. When the metrics come from
-the bundled synthetic project the notes say so explicitly.
+synthetic fixture the notes say so explicitly.
 
 Run:  python -m src.compare
 """
@@ -249,7 +249,7 @@ def interpretation_notes(rows, comp, tablec_rows, synthetic):
              'number. Thresholds: dNBR 0.27 (pre-registered); probability threshold frozen on the '
              'validation event by the evaluator._', '']
     if synthetic:
-        lines += ['> **These numbers come from the bundled SYNTHETIC project.** They demonstrate that the '
+        lines += ['> **These numbers come from a SYNTHETIC fixture.** They demonstrate that the '
                   'pipeline runs end to end; they are not real burned-area measurements. Pass '
                   '`--event_dir` and `--pred_root` pointing at the real Drive events to reproduce the '
                   'report numbers.', '']

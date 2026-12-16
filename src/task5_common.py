@@ -2,8 +2,8 @@
 
 These are the same conventions as the team's `src/bands.py` and `src/masks.py`; nothing here needs the
 team Google Drive. Every function takes an explicit `event_dir` (a folder holding `<event>.npz` and
-optionally `<event>.json`), so the pipeline runs on the bundled synthetic project, on a laptop copy of
-the Drive folder, or on a synthetic project built by `src.evaluation.synthetic`.
+optionally `<event>.json`), so the pipeline can run on a local Drive copy or on a synthetic fixture
+built by `src.evaluation.synthetic`.
 """
 import csv
 import json

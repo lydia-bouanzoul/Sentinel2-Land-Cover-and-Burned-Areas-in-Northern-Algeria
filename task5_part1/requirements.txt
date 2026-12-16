@@ -3,7 +3,7 @@
 # standalone list for the part 1 package (data pipeline, baselines, evaluator, demo app).
 numpy>=1.26
 scipy>=1.11
-scikit-learn>=1.3
+scikit-learn==1.5.2
 matplotlib>=3.8
 torch>=2.1
 joblib>=1.3

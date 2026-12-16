@@ -55,7 +55,7 @@ Data files (`.npz`, several GB) live on the team Google Drive in `MyDrive/patter
 | Fire events | Sentinel-2 L2A, 12 bands (Planetary Computer) | 4 events, ~480 tiles each | burned-area segmentation (RQ3) |
 
 Fire events: Tizi Ouzou (Aug 2021), Bejaia (Jul 2023), El Tarf (Aug 2022), Jijel (Aug 2026).
-Masks: dNBR = NBR(pre) - NBR(post), offset-corrected, threshold 0.27 (Key and Benson, 2006); val and test masks are hand-corrected.
+Masks: dNBR = NBR(pre) - NBR(post), offset-corrected, threshold 0.27 (Key and Benson, 2006); the tracked event metadata records provisional dNBR-derived masks, with no hand edits currently recorded.
 
 ## Splits (frozen)
 
@@ -82,22 +82,23 @@ python scripts/check_leakage.py
 
 ## Task 5 part 1 (student 1)
 
-The student 1 half of Task 5 is in `src/` and `task5_part1/`: A1-A9 (data inventory, preprocessing, mask
-audit, frozen manifest, dNBR and pixel Random Forest baselines, the shared evaluator used by every Task 5
-method, comparison tables and the demo application), plus a bundled synthetic project that runs without the
-Drive. On a fresh clone:
+The student 1 half of Task 5 is in `src/` and `task5_part1/`: data inventory, preprocessing, mask audit,
+frozen manifest, dNBR and pixel Random Forest baselines, the shared evaluator, comparison tables and the
+demo application. The full real event tiles are on the team Drive; the clone includes small real sample
+tiles for the offline app and tracked full-event result tables. The synthetic fixture is generated on
+demand into `synthetic_data/` and is not the source of the real-event tables. On a fresh clone:
 
 ```bash
-python scripts/make_synthetic_event.py --all      # A1-A9 + demo checkpoint + 39 tests + VERIFICATION.md
+python scripts/make_synthetic_event.py --all      # isolated synthetic fixture under synthetic_data/
 python -m pytest tests/test_task5_part1.py -q
-python -m src.evaluation.run_evaluation           # scores the stored predictions
+python -m src.task5_app --selftest                 # headless check on real sample tiles
 python -m src.task5_app                            # Tkinter demo (standard library, no Streamlit)
 ```
 
 `task5_part1/README.md` is the operating manual (prediction contract, real-data commands, and the list of
 faults of the previous Part 1 branch that this rework fixes). U-Net inference goes through the same
 `Segmenter` API as the student 2 runs. The current report is [task5_part1/REPORT.md](task5_part1/REPORT.md);
-the submitted PDF stays in
+the earlier PDF is retained as an archival submission in
 [rapport_files](rapport_files/Task%205%20Part%201%20Report%20Burned-Area%20Baselines%20dNBR%20RF%20and%20Shared%20Evaluation.pdf).
-Large source data and generated model and prediction files are excluded from git; configure `T5_DRIVE` as
-described in the package README for the full pipeline.
+Large source data and generated model and prediction files are excluded from git; point the pipeline at
+a local copy of the Drive event folder as described in the package README.
