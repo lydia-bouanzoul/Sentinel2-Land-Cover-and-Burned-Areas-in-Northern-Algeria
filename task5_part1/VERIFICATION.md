@@ -5,8 +5,8 @@ results and fresh-clone app assets; the full event archives are external and wer
 
 ## Data provenance checks
 
-- `event_list.csv` records real Sentinel-2 L2A data, `synthetic=False`, with tile counts and offsets
-  copied from the corresponding verified root `data_meta/*.json` records.
+- `event_list.csv` records real Sentinel-2 L2A data; its source, tile counts and offsets match the
+  corresponding verified root `data_meta/*.json` records. It omits the synthetic-fixture flag column.
 - The counts in `task5_metrics.csv` are 484/484/462/484; the Jijel Table C values are dNBR IoU
   0.9639, pixel-RF IoU 0.7928 and U-Net IoU 0.8400.
 - The full Drive tiles are not present in the checkout, so a fresh full-data inventory, preprocessing,

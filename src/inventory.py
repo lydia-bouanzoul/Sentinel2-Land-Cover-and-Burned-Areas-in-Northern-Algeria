@@ -118,9 +118,12 @@ def _r(v, nd=4):
 def event_rows(event_dir, data_meta_dir, events):
     """One row per event, with every optional field defaulted (no KeyError on a new export)."""
     out = []
+    synthetic_flags = []
     for ev in events:
         m = load_event_meta(event_dir, ev, data_meta_dir)
         g = m.get('georef', {}) or {}
+        synthetic = is_synthetic(m)
+        synthetic_flags.append(synthetic)
         out.append({
             'event': ev, 'region': m.get('region', ''), 'fire_date': m.get('fire_date', ''),
             'pre_window': ' .. '.join(m.get('pre', []) or ['', '']),
@@ -133,7 +136,10 @@ def event_rows(event_dir, data_meta_dir, events):
             'burned_fraction': _r(m.get('burned_fraction', '')),
             'burned_area_ha_box': _r(m.get('burned_area_ha_box', '')),
             'source': str(m.get('source', ''))[:240], 'verified': m.get('verified', ''),
-            'synthetic': is_synthetic(m)})
+            'synthetic': synthetic})
+    if not any(synthetic_flags):
+        for row in out:
+            row.pop('synthetic')
     return out
 
 
