@@ -1,100 +1,112 @@
-# Task 5 - Burned-Area Segmentation (Student 1 part)
+# Task 5 part 1 — burned-area baselines and demo app
 
-Data foundation, provisional-label audit, dNBR + pixel Random Forest baselines, the shared
-evaluation framework for ALL Task 5 methods (including Student 2's U-Net), comparison figures,
-and the Streamlit demo - for the Sentinel-2 burned-area segmentation of four Algerian fire
-events (Tizi Ouzou 2021, El Tarf 2022, Bejaia 2023, Jijel 2026).
+This package contains the Task 5 part 1 pipeline, shared evaluation tables, event metadata and a
+desktop demo app. The four fire events are real Sentinel-2 L2A events. The full 1,914 event tiles are
+stored in the team Google Drive because the raw data are too large for GitHub; this repository keeps
+12 real sample tiles for offline app checks and demos.
 
-**Read `REPORT.md` for the full story; this README is the operating manual.**
+The verified event metadata lives in the root `data_meta/` directory. The full tile counts are 484 for
+Tizi Ouzou 2021, 484 for Bejaia 2023, 462 for El Tarf 2022 and 484 for Jijel 2026. Results in
+`results/` report metrics on those complete events; they cannot be regenerated from the small app
+samples. See `REPORT.md`, `DATA_GAPS.md` and `VERIFICATION.md` for details and the scope of checks.
 
 ## Quick start
 
+Run commands from the repository root:
+
 ```bash
-# 1. Point at the shared Drive folder (the one with algeria_processed/ and repo_files/)
-export T5_DRIVE=/path/to/pattern_recognition     # or pass --drive to each command
-
-# 2. Install (numpy/pandas/scipy/scikit-learn/matplotlib/pyyaml/joblib/streamlit)
-pip install -r requirements.txt
-
-# 3. Reproduce everything, in order (~15 min total, all deterministic, seeds in configs/task5.yaml)
-python -m src.inventory                    # A1: data inventory + event list + DATA_GAPS.md
-python -m src.preprocess                   # A2: alignment checks, valid masks, QA previews, norm stats
-python -m src.mask_audit                   # A3: label-source table, mask audit, QC montage, review list
-python -m src.make_manifest                # A4: frozen split + 1,914-tile manifest + leakage check
-python -m src.baselines.dnbr               # A5: dNBR baseline (pre-registered 0.27 + variants)
-python -m src.baselines.pixel_rf           # A6: pixel RF (trains ~7 min, predicts all tiles)
-python -m src.evaluation.run_evaluation    # A7: shared evaluator -> results/task5_metrics.csv
-python -m src.compare                      # A8: comparison tables, figures, interpretation notes
-python -m src.demo_predict                 # A9: parity self-test (expect 1.0 / 1.0)
-streamlit run app/streamlit_app.py         # A9: the demo for the defense
+python -m pip install -r task5_part1/requirements.txt
+python -m pytest tests -q
+python -m src.task5_app --selftest
+python -m src.task5_app --gui-test
+python -m src.task5_app
 ```
 
-## Package layout
+`--selftest` runs all three prediction methods on a real sample tile and saves a preview image. The
+GUI-test opens and closes the interface automatically; the last command opens the app window.
 
+## App assets and full-data location
+
+On a clone without the full event archives, the app loads real 64×64 samples from
+`task5_part1/app_samples/` and uses the compact demo models in the same directory. There are three
+sample tiles per event. A local full dataset at `task5_part1/data/processed/events/` takes priority
+when available. The full dataset is in the team Drive at
+`MyDrive/pattern_recognition/algeria_processed/`.
+
+Do not copy old code from the Drive's `repo_files/` folder. It is unrelated to the raw event data.
+
+The app's headless self-test is a smoke check of the bundled sample and model assets. Its metrics are
+single-tile demo outputs, not the full-event evaluation results in `results/task5_tableC.csv`.
+
+## Pipeline stages
+
+| Stage | Module | Main output |
+|---|---|---|
+| Event inventory | `src/inventory.py` | `data_inventory.csv`, `event_list.csv`, `DATA_GAPS.md` |
+| Preprocessing | `src/preprocess.py` | validity masks, recomputed dNBR, normalization stats and QA images |
+| Label audit | `src/mask_audit.py` | label-source audit, mask audit, review-priority list |
+| Split manifest | `src/make_manifest.py` | tile manifest and leakage check |
+| Baselines | `src/evaluation/baselines.py` | offset-corrected dNBR and pixel-RF predictions |
+| Evaluation | `src/evaluation/run_evaluation.py` | `task5_metrics.csv`, `task5_thresholds.json` |
+| Comparison | `src/compare.py` | comparison table, Table C, interpretation and figures |
+| App | `src/task5_app.py` | interactive viewer and prediction maps |
+
+Run the full-data pipeline only after making the Drive event tiles available locally. For example:
+
+```bash
+EVENTS_DIR=<path-to-algeria_processed>
+python -m src.inventory --event_dir "$EVENTS_DIR" --data_meta data_meta \
+  --splits task5_part1/splits/events_split.json --out task5_part1
+python -m src.preprocess --event_dir "$EVENTS_DIR" --data_meta data_meta \
+  --splits task5_part1/splits/events_split.json --out task5_part1/data/processed \
+  --fig_dir task5_part1/figures
+python -m src.mask_audit --event_dir "$EVENTS_DIR" --data_meta data_meta \
+  --splits task5_part1/splits/events_split.json --out task5_part1/results \
+  --fig_dir task5_part1/figures
+python -m src.make_manifest --event_dir "$EVENTS_DIR" --data_meta data_meta \
+  --splits task5_part1/splits/events_split.json --out task5_part1/data/processed
+python -m src.evaluation.baselines --event_dir "$EVENTS_DIR" \
+  --data_meta data_meta --splits task5_part1/splits/events_split.json \
+  --out task5_part1/results/preds
+python -m src.evaluation.run_evaluation --pred_root task5_part1/results/preds \
+  --event_dir "$EVENTS_DIR" --splits task5_part1/splits/events_split.json \
+  --out task5_part1/results/task5_metrics.csv \
+  --thresholds task5_part1/results/task5_thresholds.json
+python -m src.compare --metrics task5_part1/results/task5_metrics.csv \
+  --event_dir "$EVENTS_DIR" --pred_root task5_part1/results/preds \
+  --splits task5_part1/splits/events_split.json --out task5_part1/results \
+  --fig_dir task5_part1/figures
 ```
-task5_student1/
-├── REPORT.md                  Student 1 part of the Task 5 report (numbers, figures, caveats)
-├── VERIFICATION.md            independent re-verification log + conformance matrix vs the plan PDFs
-├── README.md                  this file
-├── requirements.txt
-├── configs/task5.yaml         ONE config: paths, frozen split, thresholds, RF grid, seeds
-├── data_inventory.csv         A1: every Task-5 asset with size/format/fingerprint
-├── event_list.csv             A1: the four fire events (dates, georef, tile counts)
-├── DATA_GAPS.md               A1: missing assets + findings F1-F5
-├── src/
-│   ├── bands.py               band order (B8A last), SCL codes, NBR band pair
-│   ├── masks.py               NBR/dNBR, offset correction, burned_mask, correct_mask, agreement
-│   ├── common.py              config loading, Drive paths, event loading, quick-looks
-│   ├── inventory.py           A1
-│   ├── preprocess.py          A2
-│   ├── mask_audit.py          A3
-│   ├── make_manifest.py       A4
-│   ├── compare.py             A8
-│   ├── demo_predict.py        A9 prediction contract (used by the app AND the self-test)
-│   ├── baselines/dnbr.py      A5
-│   ├── baselines/pixel_rf.py  A6
-│   └── evaluation/            A7 metrics.py + run_evaluation.py (shared with Student 2)
-├── app/streamlit_app.py       A9 demo UI
-├── app_samples/               one bundled .npz tile per event (offline demo input)
-├── data/processed/            valid_masks.npz, dnbr_recomputed.npz, manifest.csv (frozen),
-│                              manifest.sha256, event_norm_stats.json, preprocessing_report.json
-├── results/                   task5_metrics.csv (shared schema), task5_tableC.csv,
-│                              task5_baseline_comparison.csv, task5_interpretation.md,
-│                              task5_mask_audit.csv, task5_label_sources.csv,
-│                              task5_review_priority.csv, task5_leakage_check.json,
-│                              task5_dnbr_thresholds.json, task5_pixel_rf_params.json,
-│                              task5_thresholds.json, preds_dnbr/, preds_pixel_rf/, dnbr_maps/
-├── figures/                   QA previews, QC montage, comparison bars, overlay montage, failures
-└── models/pixel_rf.joblib     fitted forest + feature spec
+
+Avoid directing synthetic-fixture outputs into the real results folder. The isolated offline fixture
+builder is `python scripts/make_synthetic_event.py --all`; it intentionally creates synthetic data
+for tests and development, and every output from it must retain that label.
+
+## Data and prediction conventions
+
+- The 12 bands are `[B01, B02, B03, B04, B05, B06, B07, B08, B09, B11, B12, B8A]`.
+- Tile arrays use `X` for post-fire and `X_pre` for pre-fire Sentinel-2 DN values.
+- Masks use 1 for burned, 0 for unburned and 255 for unknown/invalid. Unknown pixels are excluded
+  from metrics.
+- The event split is fixed by event: A+B train, C validation, D test.
+- The reference masks are provisional dNBR-derived labels, not independent official fire perimeters.
+
+The offline demo input can be loaded with:
+
+```python
+import numpy as np
+tile = np.load('task5_part1/app_samples/sample_event_D_jijel_2026.npz')
 ```
 
-## Data contract (Student 1 -> Student 2)
+## Results in this checkout
 
-* `tile_id` `<event>_t<idx>`; `fire_id` = event; `split` assigned **by event** (train A,B /
-  val C / test D - frozen on the Drive, never re-split).
-* Image tiles: 12-band Sentinel-2 L2A, band order `[B01..B09, B11, B12, B8A]`, DN = reflectance
-  x 10000 (uint16). Normalise with `data/processed/event_norm_stats.json` (train-event stats).
-* Labels: `mask` 1 = burned, 0 = unburned, **255 = unknown (excluded from loss and metrics)**.
-* Valid pixels: `data/processed/valid_masks.npz` (0 = any band missing in pre or post).
-* Probabilities: write `results/preds_unet_<variant>/<event>.npz` with a `prob` array per event,
-  then run `python -m src.evaluation.run_evaluation`. One frozen threshold per method, selected
-  on validation by the evaluator. Test event is touched once, at the end.
+`results/task5_metrics.csv`, `results/task5_tableC.csv` and `results/task5_baseline_comparison.csv`
+contain the tracked full-event results. The Jijel test-event IoUs are 0.9639 for dNBR, 0.7928 for
+pixel RF and 0.8400 for U-Net. The raw imagery is external, so the values have not been independently
+recomputed in this checkout. Synthetic audit files from an earlier 12-tile run were removed from the
+real-results directory to avoid mixing them with these tables.
 
-## The three rules this package enforces
+## Tests and verification
 
-1. **Event-level separation** - no tile, pixel or origin crosses the split boundary (checked).
-2. **No test-set tuning** - dNBR threshold pre-registered at 0.27; RF hyperparameters and the
-   probability threshold chosen on validation only; the test event is scored once.
-3. **Label honesty** - the reference masks are dNBR-derived (provisional); every table says so,
-   and the hand-correction workflow (`results/task5_review_priority.csv` + `src/masks.py:
-   correct_mask`) is ready for the team to execute.
-
-## Hand-correction workflow (30-50 tiles, pending human pass)
-
-1. Open `results/task5_review_priority.csv` (top rows = most in need of review).
-2. For each tile, view it (see `figures/task5_overlay_montage.png` for the recipe or the demo
-   app) and decide `drop_ids` (non-fire blobs), `erase_boxes` / `add_boxes` as
-   `(r0, r1, c0, c1)` rectangles.
-3. Fill the three columns; `src.masks.correct_mask` turns them into corrected masks; report
-   `mask_agreement(auto, manual)` as the label-noise number.
-```
+The tests use local synthetic fixtures and do not need the Drive. The app smoke check uses real sample
+assets. The most recent commands and their outcomes are in `VERIFICATION.md`.

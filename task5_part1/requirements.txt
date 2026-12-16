@@ -1,13 +1,11 @@
-# Task 5 Student 1 - runtime requirements (the shared team environment already has most of this)
+# Task 5 part 1 (student 1) runtime requirements.
+# The repository requirements.txt already contains the data-science stack; this file is the
+# standalone list for the part 1 package (data pipeline, baselines, evaluator, demo app).
 numpy>=1.26
-pandas>=2.0
 scipy>=1.11
-scikit-learn>=1.4
+scikit-learn==1.5.2
 matplotlib>=3.8
-pyyaml>=6.0
+torch>=2.1
 joblib>=1.3
-pillow>=10.0
-# demo app only
-streamlit>=1.35
-# Student 2's U-Net slot (optional until the checkpoint is delivered)
-# torch>=2.2
+pytest>=7.0
+# The demonstration application uses tkinter (Python standard library) - no Streamlit needed.

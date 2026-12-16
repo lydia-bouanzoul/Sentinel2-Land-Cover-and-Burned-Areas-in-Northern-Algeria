@@ -45,6 +45,8 @@ desktop.ini
 
 # Task 5 Part 1 demo inputs are tracked; full datasets and generated artifacts stay out of git.
 !task5_part1/app_samples/*.npz
+!task5_part1/app_samples/demo_unet.pt
+!task5_part1/app_samples/demo_pixel_rf.joblib
 !task5_part1/data/processed/valid_masks.npz
 task5_part1/models/
 task5_part1/results/preds_dnbr/

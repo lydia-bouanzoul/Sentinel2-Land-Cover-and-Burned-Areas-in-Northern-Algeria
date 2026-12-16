@@ -1,0 +1,12 @@
+{
+  "train": [
+    "event_A_Tizi_Ouzou_2021",
+    "event_B_Bejaia_2023"
+  ],
+  "val": [
+    "event_C_Eltarf_2022"
+  ],
+  "test": [
+    "event_D_jijel_2026"
+  ]
+}

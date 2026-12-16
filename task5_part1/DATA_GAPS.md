@@ -1,33 +1,34 @@
-# Data gaps and flagged items (A1)
+# Data availability and gaps
 
-_Inventory generated 2026-12-12 against `/home/z/my-project/work/drive/pattern_recognition`. Full file list: `data_inventory.csv`._
+## What is tracked in this repository
 
-## Missing / flagged assets
-- None: every expected fire-event archive, metadata file, split file and Task 3 hand-off is present.
+- `data_meta/` contains verified real-event metadata, including source references, dates, event bounds,
+  processing offsets and full tile counts.
+- `task5_part1/app_samples/` contains 12 real sample tiles (three per event) and compact models used
+  by the offline app.
+- `task5_part1/results/task5_metrics.csv`, `task5_tableC.csv` and related comparison tables contain
+  the real-event evaluation results for the complete events.
 
-## Known data-quality findings (detailed audit in A3: src/mask_audit.py)
-- **F1 - label provenance is dNBR, not an independent product.** The reference masks in
-  `algeria_processed/event_*.npz` were produced by thresholding offset-corrected dNBR
-  (0.27, morphological opening, small-hole fill, water/SCL -> 255). They are the team's
-  *provisional* labels; scores of the dNBR baseline against them are an upper bound, not
-  an independent accuracy claim. The independent reference to obtain is the Copernicus
-  EMS rapid-mapping product quoted in each event's `source` field (e.g. EMSR533 for
-  Tizi Ouzou / Bejaia); `src.evaluation.metrics` accepts such masks as drop-in.
-- **F2 - internal consistency VERIFIED.** The stored dNBR is exactly reproducible from
-  the delivered pre/post tiles with the documented formula (NBR(B08,B12), correlation 1.00,
-  regression slope 1.00; float16 storage only). Tiles match the full-scene arrays at their
-  origins (max diff = 0 for dNBR, float16 rounding for reflectance). The ~2-4 % mask-vs-
-  plain-threshold disagreements are the documented cleanup steps (opening, small-hole
-  fill, water/cloud -> 255), not a data mismatch.
-- **F3 - no SCL band in the delivered 12-band tiles.** Cloud/shadow/water invalid pixels
-  are already folded into the mask value 255 (unknown), but per-pixel cloud flags for
-  *new* predictions cannot be derived; the valid mask is built from reflectance > 0
-  across bands. Documented as a limitation.
-- **F4 - hand correction of tiles (30-50 planned) has not been done by a human yet.**
-  The `manual_correction` record of event D is empty (drop_ids / erase_boxes /
-  add_boxes all empty). A3 produces the review-priority list
-  (`results/task5_review_priority.csv`) and the correction workflow (src/masks.py:
-  `correct_mask`) so the team can execute it quickly.
-- **F5 - one Task 2 land-cover prediction file failed to download from the Drive**
-  (`preds/rf_b0.01_seed0_test.csv`); it belongs to the classification workstream and does
-  not affect Task 5.
+## What is stored outside GitHub
+
+The full real tile archives (1,914 tiles total) are too large for GitHub and are not in this clone.
+The team source is `MyDrive/pattern_recognition/algeria_processed/`, with one directory per event. The
+older code under the Drive's `repo_files/` folder is not part of the data and must not be copied into
+this repository. Full-data preprocessing, mask audit and manifest checks cannot be reproduced until
+the event tiles are available locally.
+
+## Event inventory
+
+See `event_list.csv` for the verified real metadata. Counts are 484 (Tizi Ouzou), 484 (Bejaia), 462
+(El Tarf) and 484 (Jijel). The checked-in inventory in `data_inventory.csv` distinguishes the tracked
+sample tiles from the external full dataset.
+
+## Label and evaluation caveats
+
+- The fire event sources and Sentinel-2 product are listed in the root `data_meta/*.json` files.
+- Reference masks are provisional dNBR-derived labels; scores against those masks are not an
+  independent validation against official per-pixel burn perimeters.
+- The stored results are full-event results, but their inputs are outside GitHub. Do not infer that a
+  local app sample or synthetic test fixture reproduces those tables.
+- Audit outputs and QC/preprocessing/demo figures from an earlier synthetic 12-tile run were removed.
+  Recreate those outputs only with the full Drive event tiles.

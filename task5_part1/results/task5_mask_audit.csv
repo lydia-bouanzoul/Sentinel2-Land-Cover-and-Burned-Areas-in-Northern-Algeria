@@ -1,5 +1,0 @@
-event,burned_px,unburned_px,unknown_px,burned_fraction_known,unknown_fraction,per_tile_burn_p50,per_tile_burn_p95,tiles_all_zero,tiles_all_one,burned_px_in_invalid,blobs,blob_px_p50,blob_largest,agree_stored_thr,agree_rule_on_recomputed,disagree_px,disagree_dist_p50_from_thr,dnbr_stored_vs_recomputed_corr,dnbr_stored_vs_recomputed_slope,dnbr_stored_vs_recomputed_intercept,offset_in_meta,manual_corrections,auto_vs_manual_iou
-event_A_Tizi_Ouzou_2021,1115815,866649,0,0.5628,0.0,0.6617,0.999,79,19,0,131,23,782967,0.97628,0.96743,64562,0.0246,1.0,0.9999,-0.0191,0.0191,{},
-event_B_Bejaia_2023,966847,974887,40730,0.4979,0.0205,0.6097,1.0,180,68,50040,32,28916,72649,0.99137,0.95973,108319,0.2483,1.0,0.9998,-0.0547,0.0548,{},
-event_C_Eltarf_2022,280702,1607942,3708,0.1486,0.002,0.0,0.9549,295,9,0,113,84,48223,0.99596,0.99397,14428,0.0362,1.0,0.9999,-0.017,0.0169,"{""drop_ids"": [], ""erase_boxes"": [], ""add_boxes"": []}",1.0
-event_D_jijel_2026,355448,1627014,2,0.1793,0.0,0.0,0.9232,311,7,215,79,74,39728,0.99342,0.99144,17077,0.03,1.0,0.9999,-0.0164,0.0164,"{""drop_ids"": [], ""erase_boxes"": [], ""add_boxes"": []}",1.0

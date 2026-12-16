@@ -20,7 +20,13 @@ SCL_WATER = 6
 
 
 def nbr(b08, b12):
-    """Normalized Burn Ratio = (NIR - SWIR2) / (NIR + SWIR2). Inputs in reflectance."""
+    """Normalized Burn Ratio = (NIR - SWIR2) / (NIR + SWIR2). Inputs in reflectance or DN.
+
+    The inputs are cast to float32 first: on integer arrays the subtraction can underflow when
+    NIR < SWIR (a uint16 550 - 1900 wraps around and the ratio explodes).
+    """
+    b08 = np.asarray(b08, dtype=np.float32)
+    b12 = np.asarray(b12, dtype=np.float32)
     return (b08 - b12) / (b08 + b12 + 1e-8)
 
 
@@ -126,6 +132,8 @@ def correct_mask(mask, drop_ids=(), erase_boxes=(), add_boxes=(), d=None, add_th
     add_boxes    (r0, r1, c0, c1) rectangles where pixels with dNBR >= add_thr become burned
                  (low-severity edges the 0.27 threshold missed); needs d
     """
+    if add_boxes and d is None:
+        raise ValueError('add_boxes needs the dNBR array d (the low-severity rule reads dNBR >= add_thr)')
     out = mask.copy()
     lab, _, _ = mask_components(mask)
     out[np.isin(lab, list(drop_ids)) & (out == 1)] = 0
