@@ -1,0 +1,8 @@
+method,1% labels,10% labels
+Bagging of trees (hand-made features),0.816 ± 0.004,0.888 ± 0.003
+"XGBoost, hand-made features",0.820 ± 0.001,0.917 ± 0.002
+"XGBoost, SimCLR A features",0.878 ± 0.004,0.950 ± 0.001
+"XGBoost, both feature sets",0.893 ± 0.010,0.950 ± 0.002
+Stacking (out-of-fold),0.887 ± 0.011,0.945 ± 0.001
+"Average of SVM, RF, XGBoost, SimCLR probe",0.917 ± 0.010,0.957 ± 0.002
+Reference: SimCLR A linear probe alone (Task 3),0.912,0.952

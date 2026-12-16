@@ -1,0 +1,15 @@
+method,key,budget,v1 test macro-F1,v2 test macro-F1,v2 std,change (points),v2 test accuracy,v2 Algeria macro-F1,seeds
+Bagging of trees (hand-made features),bagging,0.01,0.8155,0.8155,0.0043,0.0,0.8257,0.5114,3
+Bagging of trees (hand-made features),bagging,0.1,0.8884,0.8884,0.0028,0.0,0.8942,0.4991,3
+"XGBoost, hand-made features",xgb_classical,0.01,0.8197,0.8197,0.0013,0.0,0.8306,0.4879,3
+"XGBoost, hand-made features",xgb_classical,0.1,0.9174,0.9174,0.0017,0.0,0.9222,0.5225,3
+"XGBoost, SimCLR A features",xgb_ssl,0.01,0.8782,0.8782,0.0043,0.0,0.8813,0.5023,3
+"XGBoost, SimCLR A features",xgb_ssl,0.1,0.9495,0.9495,0.0013,0.0,0.9512,0.5168,3
+"XGBoost, both feature sets",xgb_both,0.01,0.8928,0.8928,0.0104,0.0,0.8969,0.5059,3
+"XGBoost, both feature sets",xgb_both,0.1,0.9502,0.9502,0.0018,0.0,0.9526,0.5323,3
+Stacking (out-of-fold),stack,0.01,0.8873,0.8873,0.0113,0.0,0.8917,0.4866,3
+Stacking (out-of-fold),stack,0.1,0.9453,0.9453,0.001,0.0,0.9478,0.5101,3
+"Stacking, in-sample (demonstration only)",stack_leaky,0.01,0.9183,0.9183,0.0085,0.0,0.9214,0.5323,3
+"Stacking, in-sample (demonstration only)",stack_leaky,0.1,0.9576,0.9576,0.0018,0.0,0.9596,0.533,3
+"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.01,0.9174,0.9174,0.0101,0.0,0.921,0.5265,3
+"Average of SVM, RF, XGBoost, SimCLR probe",avg,0.1,0.9569,0.9569,0.0022,0.0,0.959,0.5316,3
