@@ -13,3 +13,5 @@ xarray>=2023.1
 earthengine-api>=0.1.390
 pyproj>=3.6
 tqdm
+scikit-image
+xgboost
