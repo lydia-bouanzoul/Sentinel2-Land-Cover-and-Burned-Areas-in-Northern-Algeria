@@ -16,7 +16,9 @@ detailed report in `rapport_files/`.
 | **RQ1. Label efficiency** (EuroSAT, 10 classes) | With 1% of the labels (191 patches), our 13-band SimCLR encoder reaches **0.912 macro-F1**, against 0.832 for the best classical model (+8 points) and 0.752 for the same network trained from scratch. Significant for all 3 seeds (McNemar, Holm). The gap shrinks to 3 points at 10% and 0.7 at 100%. |
 | **Ensembles** | Averaging 4 models adds only 0.5 points over its best member; out-of-fold stacking is 3 points worse than averaging at 1%. Out-of-bag error matches the validation error to within 1 to 2 points. |
 | **RQ2. Transfer to Algeria** (338 hand-labelled patches) | Every method falls to **0.41 to 0.55 macro-F1**, with no significant difference between methods. Forest is almost never recognised (recall at most 0.14): Algerian forest has a median NDVI of 0.34 against 0.72 in EuroSAT. |
-| **RQ3. Burned areas** (held-out Jijel 2026 fire) | U-Net with ImageNet start: **0.851 IoU** from the post-fire image only, against 0.806 for a pixel Random Forest. A paired test on 9 runs confirms the U-Net wins on every run (+2.1 to +5.4 IoU points, all 95% intervals above zero). |
+| **RQ3. Burned areas** (held-out Jijel 2026 fire) | U-Net with ImageNet start: **0.851 IoU** from the post-fire image only, against 0.806 for the Task 2 pixel Random Forest in the shared Task 6 evaluation. A paired test on 9 runs confirms the U-Net wins on every run (+2.1 to +5.4 IoU points, all 95% intervals above zero). |
+
+The Task 5 Part 1 pipeline reports its separate pixel-RF baseline as 0.7928 in `task5_part1/results/task5_tableC.csv`; the Task 6 comparison above uses Task 2's pixel-RF predictions.
 
 ## Team
 
@@ -122,8 +124,7 @@ the frozen splits and the outputs of the tasks before it.
 1. **Task 1** builds the data and the splits (once; the results are already on the Drive and in `splits/`).
 2. **Tasks 2, 3, 4 and 5** train the models; each writes its predictions to the Drive and its scores to
    `results/`.
-3. **Task 6** (`Task6_evaluation.ipynb`, Runtime then Run all) reads every prediction file and rebuilds
-   all the final tables and tests in `results/final6/`.
+3. **Task 6** (`Task6_evaluation.ipynb`, Runtime then Run all) recomputes metrics from available predictions, uses task logs where source predictions are unavailable, and writes final tables to `results/final6/`. Its nine full-fraction U-Net predictions are tracked in `task5_part1/results/unet_runs/`; the source event arrays and some other task predictions remain on Drive.
 
 Install and test locally:
 
@@ -140,7 +141,7 @@ predictions of dNBR, the pixel Random Forest and the U-Net, with their IoU. Bund
 without internet:
 
 ```bash
-python -m src.task5_app --selftest    # headless check on the bundled real sample tiles
+python -m src.task5_app --selftest    # headless check (local event data, or bundled real samples)
 python -m src.task5_app               # open the window
 ```
 
